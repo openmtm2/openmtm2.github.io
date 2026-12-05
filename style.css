@@ -121,3 +121,12 @@ footer .wrap { padding-top: 12px; padding-bottom: 16px; }
   .projects .thumb { width: 120px; padding-right: 12px; }
   .projects .thumb img, .noimg { width: 120px; }
 }
+
+/* OpenMetalCrush page */
+.specs { width: 100%; border-collapse: collapse; margin: 0 0 12px; }
+.specs th, .specs td { text-align: left; vertical-align: top; padding: 8px 0; border-top: 1px solid var(--panel-edge); }
+.specs tr:first-child th, .specs tr:first-child td { border-top: 0; }
+.specs th { width: 110px; padding-right: 14px; color: var(--accent); font-weight: 600; }
+.steps { padding-left: 1.4em; }
+.steps li { margin: 0.35em 0; }
+.gallery figure.wide { grid-column: 1 / -1; }

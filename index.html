@@ -72,7 +72,9 @@
   <div class="wrap">
     <a href="#about">About</a>
     <a href="#features">Features</a>
+    <a href="#new">What's new</a>
     <a href="#screens">Screenshots</a>
+    <a href="#openmetalcrush">Desktop version</a>
     <a href="#projects">Other projects</a>
     <a href="#community">Community</a>
     <a href="https://github.com/juanputrerasm/OpenMTM2">Source code</a>
@@ -85,7 +87,8 @@
 
   <p class="play">
     <a class="button" href="https://juanputrerasm.github.io/OpenMTM2/">Play OpenMTM2</a>
-    <span class="muted">Free. Runs in Chrome, Edge, Firefox and Safari, on desktop and phone. Nothing to install.</span>
+    <span class="muted">Free. Runs in Chrome, Edge, Firefox and Safari, on desktop and phone. Nothing to install.
+    Prefer a download? Try <a href="openmetalcrush/">OpenMetalCrush</a>, the desktop version for Windows and Mac.</span>
   </p>
 
   <h2 id="about">About</h2>
@@ -97,7 +100,7 @@
   <p>
     You don't need the CD to try it: OpenMTM2 can start from Microsoft's free MTM2 trial. It also
     accepts data from <b>Beta 10</b>, retail <b>2.00.41</b>, the patched <b>2.00.42</b> and the
-    community patches up to <b>Community Patch 3</b>. Your files stay on your computer; nothing is
+    community patches up to <b>Community Patch 4</b>. Your files stay on your computer; nothing is
     uploaded.
   </p>
   <p>
@@ -110,11 +113,25 @@
   <ul class="features">
     <li><b>Single player:</b> Circuit, Rally, Summit Rumble, drag racing and tournaments, with up to eight trucks, driver profiles and a Hall of Fame.</li>
     <li><b>Multiplayer:</b> online rooms for up to 16 players, and classic TCP/IP play against the original game.</li>
-    <li><b>Party modes:</b> Hockey, Soccer, Tag, Cops &amp; Robbers, Race &amp; Rumble, Combat, and Freestyle shows judged out of 10.</li>
-    <li><b>Classic or enhanced graphics:</b> the original look, or weather, water, shadows and modern scenery.</li>
+    <li><b>Party modes:</b> Hockey, Soccer, Tag, Cops &amp; Robbers, Race &amp; Rumble, Combat, Deathmatch, Time Attack, and Freestyle shows judged out of 10.</li>
+    <li><b>Classic or enhanced graphics:</b> the original look, or weather, water, shadows and modern scenery, with presets from Off to Max.</li>
+    <li><b>Your choice of physics:</b> OpenMTM2, classic MTM2 or Community Patch 4.</li>
     <li><b>Replays:</b> instant replays that read and write the game's own <code>.rpl</code> files.</li>
     <li><b>Gamepad and phone:</b> play with a controller from start to finish, or install it on your phone's Home Screen.</li>
-    <li><b>Extras:</b> rumble supportm, rebindable controls, party-modes, free roam, an in-game console and WebXR for VR headsets.</li>
+    <li><b>Extras:</b> rumble support, rebindable keys and gamepad buttons, free roam, an in-game console and WebXR for VR headsets.</li>
+  </ul>
+
+  <h2 id="new">What's new in 0.7</h2>
+  <p class="muted">Version 0.7.5, December 2026. The full list is in the <a href="https://github.com/juanputrerasm/OpenMTM2/blob/main/docs/CHANGELOG.md">changelog</a>.</p>
+  <ul class="features">
+    <li><b>Community Patch 4 tracks:</b> lakes, waterfalls, vegetation, fog volumes, track lights, normal-mapped water and terrain, and CP4's 3D cockpit, with no CP4 track or object limits.</li>
+    <li><b>Three physics models:</b> OpenMTM2's own (the default), classic MTM2, and CommPatch4 physics read from its executable. Camera systems are chosen separately.</li>
+    <li><b>Deathmatch and Time Attack</b> join the party modes, plus a Wheels damage option.</li>
+    <li><b>Computer trucks on converted tracks:</b> they drive mesh roads, climb steep ramps and finish courses converted from other games.</li>
+    <li><b>Track format version 6:</b> an open, documented extension of the MTM2 track format, with up to 16,384 placed objects, a track's own sky and light, and larger painted masks.</li>
+    <li><b>Faster:</b> fewer draws per frame, hidden scenery skipped, city tracks without slowdowns, smoother frames at 60 Hz, and a graphics memory leak fixed.</li>
+    <li><b>Online:</b> instant replay in network races, room owners' rules, and experimental cross-play with Community Patch 4 relay rooms.</li>
+    <li><b>Controls and HUD:</b> any race action on any gamepad button, steering models, a modern course map, and MTM2's own loading bar.</li>
   </ul>
 
   <h2 id="screens">Screenshots</h2>
@@ -128,6 +145,22 @@
     <figure><a href="img/scenery.jpg"><img src="img/scenery.jpg" alt="Enhanced scenery from above" loading="lazy"></a><figcaption>Enhanced graphics</figcaption></figure>
     <figure><a href="img/canyon.jpg"><img src="img/canyon.jpg" alt="The Heights track seen from above" loading="lazy"></a><figcaption>Free camera over The Heights</figcaption></figure>
   </div>
+
+  <h2 id="openmetalcrush">OpenMetalCrush: the desktop version</h2>
+  <table class="projects">
+    <tr>
+      <td class="thumb"><a href="openmetalcrush/index.html"><img src="img/omc-tpark.jpg" alt="OpenMetalCrush" loading="lazy"></a></td>
+      <td>
+        <p>
+          <b>OpenMetalCrush</b> is OpenMTM2 as a native program for <b>Windows</b> and <b>Apple silicon Macs</b>,
+          written in Rust. It has the same features as the OpenMTM2 version it is numbered after, plays your own MTM2
+          folder in place, and joins the same online rooms as browser players. It is built for modest PCs:
+          one small download, no installer, Direct3D 12, Vulkan or Metal.
+        </p>
+        <p class="links"><a href="openmetalcrush/index.html">Learn more</a> &middot; <a href="https://github.com/juanputrerasm/OpenMetalCrush/releases/latest">Download</a> &middot; <a href="https://github.com/juanputrerasm/OpenMetalCrush">Source</a></p>
+      </td>
+    </tr>
+  </table>
 
   <h2 id="projects">Other projects</h2>
   <p class="muted">Browser tools for the same games, built alongside OpenMTM2. All of them run locally; your files are never uploaded.</p>
@@ -199,7 +232,7 @@
 
   <h3 class="list-head">Libraries</h3>
   <ul class="plain">
-    <li><a href="https://github.com/juanputrerasm/OpenPhotex">OpenPhotex</a>: reads and writes the file formats of Terminal Reality games, from PODs to tracks, models and textures. TypeScript for browsers and Node.js, with a command-line tool. Core library for JSPod, JSTrackViewer, JSTruckViewer and JSMTM2Converter.</li>
+    <li><a href="https://github.com/juanputrerasm/OpenPhotex">OpenPhotex</a>: reads and writes the file formats of Terminal Reality games, from PODs to tracks, models and textures. TypeScript for browsers and Node.js, with a command-line tool and a Rust port used by OpenMetalCrush. Core library for JSPod, JSTrackViewer, JSTruckViewer and JSMTM2Converter.</li>
   </ul>
 
   <h2 id="community">Community Links</h2>
