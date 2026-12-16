@@ -1,0 +1,3 @@
+.DS_Store
+# The standalone pack's sources stay local: only its archives, zip, lists and page are published.
+freepack/src/
