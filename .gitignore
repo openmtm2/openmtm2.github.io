@@ -1,3 +1,7 @@
 .DS_Store
 # The standalone pack's sources stay local: only its archives, zip, lists and page are published.
 freepack/src/
+# The material packs' sources and generated maps stay local too: only MATERIALS.POD and its page are published.
+materials/src/
+# Python's cache from running the material packs' generate.py (materials/src/pbrgen.py).
+__pycache__/
