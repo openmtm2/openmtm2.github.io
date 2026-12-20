@@ -1,0 +1,271 @@
+# Destructible trucks: the `.TR2` truck manifest (MTM2.2)
+
+Status: draft open specification, 2026-12-20
+Revised: 2026-12-20: parts are a visual change only, with no hit points or mass of the author's choosing (6.5, 6.6, 6.7); the open questions decided (13); the idea credited to LegendOfWii92 (2).
+Applies to: Monster Truck Madness 2 trucks, for any engine or tool that reads or writes them (OpenMTM2, OpenMetalCrush, Community Patch 4, truck viewers, POD tools)
+Maintained by: the OpenMTM2 project
+
+This is an open specification. Anyone may implement it, in any engine or tool, without asking and without a fee. It is written so that an engine developer can implement it from this document alone; the background it relies on is summarised in section 4, with the analysis documents it comes from named there.
+
+## 1. Summary
+
+Today an MTM2 truck's body is one model. Crash damage dents it, but nothing ever comes off it except, in OpenMTM2's Combat, Deathmatch and Loose Wheels modes, the wheels and axles, which are separate models in every truck already. This proposal lets a truck's body be split into parts that can be knocked off:
+
+- **A new file, `TRUCK\<name>.TR2`.** It is an MTM2.1 truck manifest in every respect but two: its first line is `MTM2.2 truckName`, and it may name **destructible parts**. MTM2, Community Patch 3 and 4, and OpenMTM2 before this proposal list only `.TRK` files, so they never see a `.TR2` truck and never load it wrongly.
+- **The frame first.** The classic `truckModelBaseName` names the part that never comes off: the frame, chassis or cage. It is the first model the file names.
+- **Then the parts.** Each destructible part is a block that starts with the new key `truckPartModelBaseName` and may carry a few optional keys of its own: where it sits, how it hangs, which damage zones reach it, and which lamps go with it.
+- **A fibreglass body.** Parts are a visual change only. A truck that loses its hood or a door races on exactly as before, unlike one that loses a wheel. The file carries nothing that could change how a truck drives or how much it takes, so no author can give a truck an advantage with it.
+- **Parts are modelled in place.** By default a part's BIN uses the frame's own axes and origin, so a body cut in two in a modelling tool works as it is. An offset moves a part, so one model can be used twice.
+
+Trucks that use none of this are unchanged and keep loading everywhere as before.
+
+## 2. Motivation
+
+**Damage today.** MTM2's crash damage (`allowCrashDamage`, off by default) pushes the body's vertices near the hull point that was hit, a little more on every contact, and knocks nearby lamps askew. It never removes anything. OpenMTM2's Combat and Deathmatch modes and the Loose Wheels mutator added hit points and dismemberment, but only for what every truck already has as a separate model: the wheels, the axles, their bars, shocks and driveshafts.
+
+**The experiment.** LegendOfWii92 split a truck's body into two BINs, the chassis and the hood, modified the game's code, and listed `truckModelBaseName` twice:
+
+```text
+MTM2 truckName
+Bigfoot 14
+truckModelBaseName
+chassis.bin
+truckModelBaseName
+hood.bin
+```
+
+It showed that a body cut along its panel lines still draws as one truck when both pieces share the body's origin, and that a monster truck's fibreglass body can come apart around a frame that does not. It also shows why a new key and a new file are needed: every existing reader keeps one value per key, so a stock engine or tool reading that file takes one of the two names as the whole body and loses the other.
+
+## 3. Conventions
+
+- **MUST**, **MUST NOT**, **SHOULD** and **MAY** are used as in RFC 2119.
+- A **reader** is anything that loads a truck: a game engine, a viewer, an editor. An **MTM2.2 reader** implements this document. A **writer** is anything that saves one.
+- **Body axes** are the truck's axes as the TRK uses them: x to the truck's right (the right tires' `static_bpos.x` is positive), y up, z forward (the front axle's `static_bpos.z` is positive). Distances in the manifest are in feet. BIN vertices are in 1/256 ft, as in every MTM2 model.
+- A **zone** is one of the truck's 12 hull points, the TRK's `Scrape point 1` to `Scrape point 12`, numbered from 1 as the game numbers them (section 4.2).
+- Paths are POD entry names, case-insensitive. `<name>` is the truck's file stem.
+- Labels are case-sensitive, as in MTM2.1.
+
+## 4. The format today
+
+This section is the baseline MTM2.2 extends. It comes from the OpenMTM2 project's analysis of the retail MONSTER.EXE 2.00.42 (OpenMTM2 `docs/MONSTER_EXE_ANALYSIS.md`, sections 3, "Default trucks", 10 and 11b), from OpenMTM2's own extensions (`docs/EXTENSIONS.md`, Combat and Loose Wheels), and from the MTM2.1 manifest as the Beta Patch 0.41/0.42 truck-authoring instructions on mtm2.com describe it. The patch's developer published those instructions and an example truck, and no source code; the MTM2.1 description below is our reading of them and of the patched behaviour.
+
+### 4.1 How trucks are found and built
+
+- `CRace::init` (`0x417ad0`) builds the truck catalogue by listing **every `.TRK` entry** across the mounted PODs (at most 100). Nothing else is listed. OpenMTM2, OpenMetalCrush and the POD tools do the same.
+- A TRK is label and value lines. The first line is the header (`MTM2 truckName`, or `MTM2.1 truckName` for the extended loading), the second the truck's display name.
+- `truckModelBaseName` names the body: `MODELS\<base>.bin`, with its lower levels of detail `<base>0.bin`, `<base>1.bin`; a missing level reuses the next better one. The tires are `<tireModelBaseName>16l`, `16r` and their `10` and `08` levels; MTM2.1 adds the per-corner `16FL`, `16FR`, `16RL` and `16RR`. Then the axle model, the axle bars and shocks (ribbons), and the driveshafts.
+- MTM2.1 adds `superiorAxlebarOffset` after the lights, a second set of axle bars.
+- Every reader keeps **one value per label**. A label given twice is either the first or the last value, depending on the reader, never both.
+
+### 4.2 Crash damage
+
+- The 12 zones are the TRK's 12 scrape points. The collision response runs for each one in contact and calls the damage routine with the zone and the truck's last impact force.
+- A zone's level is 0 for no force, 1 up to 10,000, 2 up to 30,000 and 3 above, and only rises.
+- When a truck loads, each level of detail of the body gets, per zone, the list of its vertices within the zone's radius of the zone's point: 2 ft for zones 1 to 4, 1.5 ft for zones 5 to 12. Every damage call pushes those vertices along the zone's direction by an amount that grows with the level. Lamps near the zone's point move and turn too.
+- Switching crash damage off, or a repair, puts every vertex back.
+- `GOODY.BIN`, loaded alongside, may have been meant for parts that fly off (an unconfirmed hypothesis); nothing in the retail game removes a part of the body.
+
+### 4.3 Dismemberment in OpenMTM2
+
+Combat, Deathmatch and Loose Wheels give every truck hit points: the whole truck (1000 at Normal toughness), the engine (300), the gearbox (300) and each wheel (250). A hit is measured by how much the truck's velocity changes, shared out by where it came from. A wheel whose pool is empty comes off on the next hit to its corner and is thrown as a loose object (a box of the tire's size, 12 slugs); a wreck tears an axle away with its wheels, bars, shocks and driveshaft. A repair (the Crash Damage key, credits, the pit crew) puts wheels back and takes the dents out. Lost wheels travel over the network and are kept in replays.
+
+## 5. The `.TR2` file
+
+### 5.1 Where it is
+
+A destructible truck is `TRUCK\<name>.TR2` in any mounted POD. An MTM2.2 reader MUST list `.TR2` entries alongside `.TRK` entries when it builds its truck catalogue.
+
+A POD MAY hold both `TRUCK\<name>.TRK` and `TRUCK\<name>.TR2` with the same `<name>`: the `.TRK` is then a fallback for older games, usually the same truck with its body in one piece. An MTM2.2 reader MUST list only the `.TR2` of such a pair. An older reader lists only the `.TRK`, as it always has.
+
+A truck's identity, wherever an engine stores or sends one (settings, replays, network games, results), is its file name with its extension: `BIGFT14.TR2` and `BIGFT14.TRK` are two trucks. A reader that finds a stored `.TR2` it cannot load MAY fall back to the `.TRK` of the same stem.
+
+### 5.2 The header
+
+The first non-blank line of a `.TR2` MUST begin with `MTM2.2` (in practice `MTM2.2 truckName`). A reader MUST refuse a `.TR2` with any other header, and MUST NOT read `MTM2.2` in a `.TRK` as anything but an MTM2.1 truck without parts: the extension, not the header, is what keeps older readers away (an older reader takes any header that begins with `MTM2` as its own).
+
+`MTM2.2` turns on everything `MTM2.1` turns on: the four per-corner wheel models and `superiorAxlebarOffset` are read as an MTM2.1 reader reads them.
+
+### 5.3 What is the same as MTM2.1
+
+Everything not named in section 6 is exactly MTM2.1: the display name on the second line, the tires, axle, textures, axle bar and driveshaft offsets, the four wheel anchors, the 12 scrape points, the instrument cluster, the wave files, the lights and `superiorAxlebarOffset`, with the same labels, values and order. Unknown labels are kept and ignored, as today.
+
+## 6. Parts
+
+### 6.1 The frame
+
+`truckModelBaseName` names the **frame**: the part of the body that never comes off (a chassis, a frame rail set, a roll cage, an engine block, or a whole shell with only a few panels cut out). It MUST be the first model the file names, on the line after the display name, as in every TRK. It keeps its classic meaning: `MODELS\<base>.bin` with its levels of detail `<base>0.bin` and `<base>1.bin`. It is dented by crash damage as a body is today, and it carries everything the classic manifest attaches to the body: the wheel anchors, the scrape points, the axle bars and driveshafts, the cockpit, and every lamp not given to a part (6.3).
+
+The frame alone SHOULD look like a truck: what is under a part (an engine bay under the hood, a cab's inside behind a door) belongs in the frame's model.
+
+### 6.2 A part
+
+Each destructible part is a **block** that starts with:
+
+```text
+truckPartModelBaseName
+<base>
+```
+
+`<base>` names the part's model exactly as `truckModelBaseName` names the frame's: `MODELS\<base>.bin`, with `<base>0.bin` and `<base>1.bin` as its lower levels of detail, a missing level reusing the next better one. A value that already ends in `.bin` is taken as the file name, as for the frame. The part's art is found and paletted as the frame's is.
+
+The keys below MAY follow it. Each belongs to the block it is in, which ends at the next `truckPartModelBaseName` or at the first label that is not a `part` key. A `part` key outside a block is ignored.
+
+| Label | Value | Default | Meaning |
+|---|---|---|---|
+| `partOffset` | `x,y,z` ft | `0,0,0` | Where the part's model origin sits, in body axes. With 0,0,0 the part's BIN is in the frame's own axes: modelled in place. |
+| `partPivot` | `x,y,z` ft | the middle of the part's box | The point the part turns about when it hangs (`partHinge`) and its centre when it flies, in body axes, after the offset. |
+| `partHinge` | `x,y,z,angle` | none | An axis in body axes and an angle in radians: before it comes off, a part with a hinge first hangs from it, swung up to the angle about the axis through the pivot. A hood flaps up, a door swings open. |
+| `partZones` | zone numbers, comma separated | by distance (6.4) | Which of the 12 zones damage the part. |
+| `partLights` | light numbers, comma separated | none | The lamps (`Light N`, numbered from 0 as in the manifest) that go with the part and come off with it. |
+
+Vectors are three comma-separated numbers, as every TRK vector. Writers SHOULD write six decimals, as they do for the rest of the manifest.
+
+A truck MAY name up to **16** parts. A reader MUST load the first 16 and ignore the rest; network games send a truck's lost parts as a 16-bit mask.
+
+### 6.3 Where a part is
+
+A part is drawn at its offset in the frame's axes, moved and turned with the frame, and dented with it. Three ways of placing parts follow from the keys, from the simplest:
+
+1. **Modelled in place** (no `partOffset`): cut the body into pieces in a modelling tool without moving them, and export each piece as its own BIN. LegendOfWii92's chassis and hood work this way.
+2. **Placed** (`partOffset`): a part modelled about its own origin (a light bar, a spare tire, a bumper) is put where it belongs. Two blocks MAY name the same model at two offsets. A part is never mirrored: a left and a right door are two models.
+3. **Hinged** (`partHinge`): a part that hangs before it comes off swings about the axis through its pivot. Without a hinge a part stays fixed until it comes off.
+
+A lamp listed in `partLights` is drawn with the part: it hangs with it, and once the part is off it goes with it (lit for 3 seconds, then out). A lamp not listed stays on the frame, wherever it is.
+
+### 6.4 Which zones reach a part
+
+Damage reaches a part through the zones, as it reaches the body today. Without `partZones` a part's zones are those whose point lies within the zone's dent radius (2 ft for zones 1 to 4, 1.5 ft for zones 5 to 12) of the part's box, the box of its best level of detail at its offset. A part no zone reaches can never come off; a writer SHOULD then list its zones.
+
+Each level of detail of a part is dented as the body is: per zone, the vertices within the zone's radius of the zone's point, pushed by the same rule (section 4.2), whether or not the zone is in its `partZones`.
+
+### 6.5 When a part comes off
+
+Parts are a visual change only (section 1). When a part hangs and when it comes off is each engine's to decide, from the hits it already measures on the part's zones; the file gives no part a strength of its own. An engine SHOULD treat every part alike, whatever truck it is on, so a part comes off as easily on one truck as on another. What an engine decides about parts MUST NOT change how the truck drives, its hit points or any of its pools, nor whether it is wrecked.
+
+Suggested defaults, which OpenMTM2 and OpenMetalCrush follow:
+
+- **With hit points** (Combat, Deathmatch, Loose Wheels): every part has the same pool, 200, whatever the race's toughness, worn by the hits that count on its zones as a wheel at that corner is worn (Combat's shares, at most 30 percent of the pool in one hit). It hangs from its hinge at half its pool and comes off on the next counted hit to one of its zones once the pool is empty. A landing never takes a part off. The pool is the engine's bookkeeping, shown nowhere, and takes nothing from the truck's own.
+- **Classic crash damage only** (crash damage on, no hit points): a part hangs from its hinge once one of its zones is at level 2 and comes off on a level 3 hit to one of its zones that was already at level 3.
+
+Whether a part fixed to another (a light bar on a roof panel) comes off with it is each engine's to decide, by its own collision model.
+
+A part that comes off is thrown as a loose object: a box of its size at its pivot, given the frame's velocity at that point plus 5 to 15 ft/s away from the truck along the struck zone's direction, drawn with the part's best level of detail and its lamps. Its mass is the engine's, the same for every part and light enough for any truck to push it aside easily (OpenMTM2 and OpenMetalCrush: 1 slug); the file gives none. Engines that already cap loose wheels (OpenMTM2: 12, the oldest goes) count loose parts in the same cap.
+
+### 6.6 Repair
+
+Whatever repairs a truck's dents puts its parts back, at no cost: the Crash Damage key switching damage off, a repair with credits, the pit crew, a respawn. A repair that mends nothing else still puts the parts back. Their lamps are lit again.
+
+### 6.7 The simulation
+
+A part has no effect on how the truck drives: its mass, collision hull and hull points are the frame's manifest values, as for any truck, with or without its parts. Whether an engine changes a truck's mass or hull as parts come off is each engine's to define; the file carries nothing that can, and OpenMTM2 and OpenMetalCrush change neither.
+
+## 7. Example
+
+A Bigfoot cut into a frame and five parts. The hood and doors are modelled in place; the light bar is a model of its own placed on the roof; the hood hinges at its back edge and the doors at their front edges. The `...` lines stand for the rest of an ordinary MTM2.1 manifest.
+
+```text
+MTM2.2 truckName
+Bigfoot 14
+truckModelBaseName
+BF14FRAM
+truckPartModelBaseName
+BF14HOOD
+partPivot
+0.000000,1.200000,2.600000
+partHinge
+1.000000,0.000000,0.000000,-1.100000
+partZones
+11,12
+truckPartModelBaseName
+BF14DORL
+partPivot
+-3.900000,0.900000,1.400000
+partHinge
+0.000000,1.000000,0.000000,-1.300000
+truckPartModelBaseName
+BF14DORR
+partPivot
+3.900000,0.900000,1.400000
+partHinge
+0.000000,1.000000,0.000000,1.300000
+truckPartModelBaseName
+BF14BUMP
+partZones
+9,10
+truckPartModelBaseName
+LITEBAR
+partOffset
+0.000000,4.100000,-0.500000
+partLights
+2,3,4,5
+tireModelBaseName
+BF14
+axleModelName
+GreyAxl.bin
+...
+superiorAxlebarOffset
+200,200,400
+```
+
+The zone numbers are this truck's: a writer reads them off its own scrape points.
+
+## 8. Reader checklist
+
+1. List `TRUCK\*.TR2` with `TRUCK\*.TRK`; list only the `.TR2` of a pair with the same stem.
+2. Refuse a `.TR2` whose header does not begin with `MTM2.2`; read `MTM2.2` in a `.TRK` as `MTM2.1`.
+3. Read every MTM2.1 field as MTM2.1 does.
+4. Load the frame from `truckModelBaseName` and each part from its `truckPartModelBaseName` block, with the levels of detail named as the body's; a part whose best level is missing is left out, with a notice.
+5. Apply each block's keys, with the defaults of 6.2, to at most 16 parts.
+6. Build each part's per-zone dent lists as the body's; work out each part's zones (6.4).
+7. Draw parts at their offsets with the frame, hanging where hinged; give listed lamps to their part.
+8. Take parts off and put them back by the engine's own rule (6.5, 6.6), the same for every truck, with no effect on how it drives, and send and record which are off (a 16-bit mask per truck) where lost wheels are sent and recorded.
+
+## 9. Writer guidance
+
+- Cut along real panel lines and keep every piece in the body's axes; set `partOffset` only for a piece modelled elsewhere.
+- Put what a part covers into the frame: an engine bay under a hood, a cab's inside behind a door. A frame with holes behind its parts looks broken once they are gone.
+- Export every level of detail of each part, or at least the best one.
+- Keep the scrape points as the whole truck's: the hull does not change when parts come off.
+- List `partZones` for small parts and for parts far from any scrape point.
+- To keep the truck in older games, ship a `.TRK` with the same stem, the whole body in one BIN and the header `MTM2.1 truckName` (or `MTM2`), beside the `.TR2`.
+- Keep part names unique in the POD: `MODELS\` is shared by every mounted truck.
+
+## 10. Compatibility
+
+| Reader | A POD with `<name>.TR2` only | A POD with `<name>.TR2` and `<name>.TRK` |
+|---|---|---|
+| MTM2, Community Patch 3, Community Patch 4 | The truck is not listed | Lists the `.TRK` truck |
+| OpenMTM2 and OpenMetalCrush before MTM2.2 | The truck is not listed | Lists the `.TRK` truck |
+| An MTM2.2 reader | Lists the `.TR2` truck, with parts | Lists the `.TR2` truck only |
+
+POD tools (KPod, JPod, JSPod, KPodman) show a `.TR2` as a text entry like a `.TRK`; nothing in the POD format changes.
+
+## 11. Why this design
+
+- **A new extension, not only a new header.** Every reader takes any header that begins with `MTM2` as an MTM2 truck, so `MTM2.2` alone would not stop an older game from loading the frame without its parts. Readers list trucks by extension, so a new extension is the one switch they all respect.
+- **A new key for the parts, not `truckModelBaseName` again.** A repeated label is read as one value by every reader. A new key also lets the frame keep its classic meaning and lets tools that know nothing of parts still find a body.
+- **Blocks, not numbered labels.** MTM2's lights are numbered (`Light 0 type`). Parts could be too, but a block that starts with its model's name reads as LegendOfWii92's experiment does and is easy to write by hand; part numbers follow from the order of the blocks.
+- **Modelled in place by default.** It is how a body is cut in practice, it needs no numbers at all, and it is exactly the experiment. The offset is there for reuse and for pieces built on their own.
+- **Zones, not a new damage system.** Parts are reached by the same 12 hull points that dent the body, so an engine adds parts without new collision code, and the classic and hit point rules both have something to go by.
+- **No hit points or mass in the file.** The parts recreate a fibreglass body: losing one is a sight, not a setback. Had the file given each part a strength or a weight, an author could make a truck's body tougher than another's, or its debris a hazard to the others. Every part is alike to the engine instead, and its debris is light enough to push aside.
+- **No change to the physics.** A truck drives the same with or without its parts, so a `.TR2` truck races as fairly as its `.TRK` twin, and multiplayer stays in step.
+
+## 12. Implementation in the OpenMTM2 projects
+
+- **OpenPhotex**: the manifest dialect `MTM2.2` (`truck/mtm-trk`), the frame and the part blocks with their keys and defaults, and a writer for `.TR2`; `.TR2` listed as a truck manifest. It stays neutral: no damage rules.
+- **OpenMTM2** (`src/worker/truck-build.js`) and **OpenMetalCrush** (`omc-assets` `truck.rs`): the catalogue lists `.TR2`; the frame is the `body` part and each destructible part a part of its own role, with its levels of detail, offset, pivot, hinge and lamps.
+- **Damage**: the per-zone dent lists for every part (OpenMTM2 `game/crash-damage.js`, OpenMetalCrush `omc-rules` `crash_damage`); the parts' fixed pools beside the wheels' in Combat's core, which Deathmatch and Loose Wheels share (`game/extensions/combat-core.js`, `omc-rules` `extensions::combat`), kept apart from the truck's own, and the classic rule for races with crash damage on.
+- **Loose objects, network and replays**: a part off is thrown as a lost wheel is; the 16-bit mask travels with the lost wheels and is kept in replays. A replay saved to classic MTM2 uses the `.TRK` twin, or is refused without one.
+- **JSTruckViewer**: shows the frame and parts, each part's zones and pivot, and a control to knock parts off.
+
+## 13. Decisions
+
+Questions the first draft left open, as decided by the OpenMTM2 project (2026-12-20):
+
+1. **The header's name** is `MTM2.2`. `MTM2.1` is established in more than the Community Patch betas, and `MTM2.2` follows it.
+2. **Parts and the physics.** Whether a truck's mass or hull changes as parts come off is each engine's to define (6.7). The file carries nothing for it.
+3. **Mirrored parts** are not in this version: a left and a right part are two models.
+4. **Parts that come off together** are each engine's to decide, by its own collision model (6.5).
+5. **The cockpit** is unchanged. The 3D cockpit models only the inside of the cage, which is the frame's, so it loses nothing with the parts.
+6. **How many.** Sixteen parts a truck.
+7. **Hit points and mass** are not the author's (6.5): parts are a visual change only, every part alike, its debris light.
