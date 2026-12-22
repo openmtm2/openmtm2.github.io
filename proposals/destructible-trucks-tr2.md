@@ -2,6 +2,7 @@
 
 Status: draft open specification, 2026-12-20
 Revised: 2026-12-20: parts are a visual change only, with no hit points or mass of the author's choosing (6.5, 6.6, 6.7); the open questions decided (13); the idea credited to LegendOfWii92 (2).
+Revised: 2026-12-22: the direction of a hinge's angle corrected (6.2); it was described the wrong way round, and the example's values, which open outwards, are unchanged.
 Applies to: Monster Truck Madness 2 trucks, for any engine or tool that reads or writes them (OpenMTM2, OpenMetalCrush, Community Patch 4, truck viewers, POD tools)
 Maintained by: the OpenMTM2 project
 
@@ -114,7 +115,7 @@ The keys below MAY follow it. Each belongs to the block it is in, which ends at 
 |---|---|---|---|
 | `partOffset` | `x,y,z` ft | `0,0,0` | Where the part's model origin sits, in body axes. With 0,0,0 the part's BIN is in the frame's own axes: modelled in place. |
 | `partPivot` | `x,y,z` ft | the middle of the part's box | The point the part turns about when it hangs (`partHinge`) and its centre when it flies, in body axes, after the offset. |
-| `partHinge` | `x,y,z,angle` | none | An axis in body axes and an angle in radians: before it comes off, a part with a hinge first hangs from it, turned by the angle about the axis through the pivot. A positive angle turns the part counter-clockwise as seen from the axis's tip looking back at the pivot (the right-hand rule). A hood flaps up, a door swings open. |
+| `partHinge` | `x,y,z,angle` | none | An axis in body axes and an angle in radians: before it comes off, a part with a hinge first hangs from it, turned by the angle about the axis through the pivot. The turn is the usual rotation matrix applied to body-axis coordinates: a positive angle about +x takes +y towards +z, about +y takes +z towards +x, and about +z takes +x towards +y. Body axes are left-handed (section 3), so on the truck a positive angle looks clockwise from the axis's tip looking back at the pivot. A hood hinged at its back edge opens with axis `1,0,0` and a negative angle. |
 | `partZones` | zone numbers, comma separated | by distance (6.4) | Which of the 12 zones damage the part. |
 | `partLights` | light numbers, comma separated | none | The lamps (`Light N`, numbered from 0 as in the manifest) that go with the part and come off with it. |
 
