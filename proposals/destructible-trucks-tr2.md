@@ -63,7 +63,7 @@ This section is the baseline MTM2.2 extends. It comes from the OpenMTM2 project'
 - A zone's level is 0 for no force, 1 up to 10,000, 2 up to 30,000 and 3 above, and only rises.
 - When a truck loads, each level of detail of the body gets, per zone, the list of its vertices within the zone's radius of the zone's point: 2 ft for zones 1 to 4, 1.5 ft for zones 5 to 12. Every damage call pushes those vertices along the zone's direction by an amount that grows with the level. Lamps near the zone's point move and turn too.
 - Switching crash damage off, or a repair, puts every vertex back.
-- `GOODY.BIN`, loaded alongside, may have been meant for parts that fly off (an unconfirmed hypothesis); nothing in the retail game removes a part of the body.
+- Nothing in the retail game removes a part of the body.
 
 ### 4.3 Dismemberment in OpenMTM2
 
@@ -114,7 +114,7 @@ The keys below MAY follow it. Each belongs to the block it is in, which ends at 
 |---|---|---|---|
 | `partOffset` | `x,y,z` ft | `0,0,0` | Where the part's model origin sits, in body axes. With 0,0,0 the part's BIN is in the frame's own axes: modelled in place. |
 | `partPivot` | `x,y,z` ft | the middle of the part's box | The point the part turns about when it hangs (`partHinge`) and its centre when it flies, in body axes, after the offset. |
-| `partHinge` | `x,y,z,angle` | none | An axis in body axes and an angle in radians: before it comes off, a part with a hinge first hangs from it, swung up to the angle about the axis through the pivot. A hood flaps up, a door swings open. |
+| `partHinge` | `x,y,z,angle` | none | An axis in body axes and an angle in radians: before it comes off, a part with a hinge first hangs from it, turned by the angle about the axis through the pivot. A positive angle turns the part counter-clockwise as seen from the axis's tip looking back at the pivot (the right-hand rule). A hood flaps up, a door swings open. |
 | `partZones` | zone numbers, comma separated | by distance (6.4) | Which of the 12 zones damage the part. |
 | `partLights` | light numbers, comma separated | none | The lamps (`Light N`, numbered from 0 as in the manifest) that go with the part and come off with it. |
 
@@ -161,53 +161,78 @@ A part has no effect on how the truck drives: its mass, collision hull and hull 
 
 ## 7. Example
 
-A Bigfoot cut into a frame and five parts. The hood and doors are modelled in place; the light bar is a model of its own placed on the roof; the hood hinges at its back edge and the doors at their front edges. The `...` lines stand for the rest of an ordinary MTM2.1 manifest.
+[`examples/BIGFOOT.TR2`](examples/BIGFOOT.TR2) is the stock Bigfoot's manifest (`TRUCK2.POD`, `TRUCK\BIGFOOT.TRK`) made destructible: the header and the display name changed, the body renamed to its frame `bfframe`, and six parts added after it. Everything from `tireModelBaseName` on is the stock file's, unchanged.
+
+On the stock Bigfoot, scrape points 1 and 2 are the front bumper's corners, 3 and 4 the top of the grille, 5 to 8 the cab roof, 9 and 10 the top of the tailgate and 11 and 12 the rear bumper's corners; odd numbers are on the truck's left (negative x).
+
+| Part | Model | Placement | Zones | Lamps |
+|---|---|---|---|---|
+| Hood | `bfhood` | In place, hinged at its back edge, opens 63 degrees | 3, 4 | |
+| Grille and front bumper | `bfgrille` | In place | 1, 2 | The headlights, 0 and 1 |
+| Left door | `bfdoorl` | In place, hinged at its front edge, swings out 74 degrees | 3, 5 | |
+| Right door | `bfdoorr` | As the left, mirrored by its own model | 4, 6 | |
+| Tailgate | `bftailgt` | In place, hinged at its bottom edge, drops 86 degrees | 9, 10 | |
+| Roof light bar | `bflitbar` | Modelled about its own origin, placed on the roof | 7, 8 | The roof lamps, 5 to 8 |
+
+The tail, reverse and cab marker lamps stay on the frame. Every part lists its zones, so none depends on the box of its model. Its first lines:
 
 ```text
 MTM2.2 truckName
-Bigfoot 14
+Bigfoot (destructible)
 truckModelBaseName
-BF14FRAM
+bfframe
 truckPartModelBaseName
-BF14HOOD
+bfhood
 partPivot
-0.000000,1.200000,2.600000
+0.000000,2.600000,3.200000
 partHinge
 1.000000,0.000000,0.000000,-1.100000
 partZones
-11,12
+3,4
 truckPartModelBaseName
-BF14DORL
-partPivot
--3.900000,0.900000,1.400000
-partHinge
-0.000000,1.000000,0.000000,-1.300000
+bfgrille
+partZones
+1,2
+partLights
+0,1
 truckPartModelBaseName
-BF14DORR
+bfdoorl
 partPivot
-3.900000,0.900000,1.400000
+-3.700000,2.000000,2.900000
 partHinge
 0.000000,1.000000,0.000000,1.300000
+partZones
+3,5
 truckPartModelBaseName
-BF14BUMP
+bfdoorr
+partPivot
+3.700000,2.000000,2.900000
+partHinge
+0.000000,1.000000,0.000000,-1.300000
+partZones
+4,6
+truckPartModelBaseName
+bftailgt
+partPivot
+0.000000,1.000000,-9.200000
+partHinge
+1.000000,0.000000,0.000000,-1.500000
 partZones
 9,10
 truckPartModelBaseName
-LITEBAR
+bflitbar
 partOffset
-0.000000,4.100000,-0.500000
+0.000000,4.900000,-0.500000
+partZones
+7,8
 partLights
-2,3,4,5
+5,6,7,8
 tireModelBaseName
-BF14
-axleModelName
-GreyAxl.bin
+bfc
 ...
-superiorAxlebarOffset
-200,200,400
 ```
 
-The zone numbers are this truck's: a writer reads them off its own scrape points.
+The zone numbers and hinge angles are this truck's: a writer reads the zones off its own scrape points and sets each hinge so its part opens away from the frame.
 
 ## 8. Reader checklist
 

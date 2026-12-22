@@ -1,0 +1,250 @@
+MTM2.2 truckName
+Bigfoot (destructible)
+truckModelBaseName
+bfframe
+truckPartModelBaseName
+bfhood
+partPivot
+0.000000,2.600000,3.200000
+partHinge
+1.000000,0.000000,0.000000,-1.100000
+partZones
+3,4
+truckPartModelBaseName
+bfgrille
+partZones
+1,2
+partLights
+0,1
+truckPartModelBaseName
+bfdoorl
+partPivot
+-3.700000,2.000000,2.900000
+partHinge
+0.000000,1.000000,0.000000,1.300000
+partZones
+3,5
+truckPartModelBaseName
+bfdoorr
+partPivot
+3.700000,2.000000,2.900000
+partHinge
+0.000000,1.000000,0.000000,-1.300000
+partZones
+4,6
+truckPartModelBaseName
+bftailgt
+partPivot
+0.000000,1.000000,-9.200000
+partHinge
+1.000000,0.000000,0.000000,-1.500000
+partZones
+9,10
+truckPartModelBaseName
+bflitbar
+partOffset
+0.000000,4.900000,-0.500000
+partZones
+7,8
+partLights
+5,6,7,8
+tireModelBaseName
+bfc
+axleModelName
+axle3.bin
+shockTextureName
+shock2.raw
+barTextureName
+axlebar2.raw
+axlebarOffset
+1.281250,-3.156250,-0.113281
+driveshaftPos
+0.000000,-2.456250,-0.113281
+faxle.rtire.static_bpos.x
+4.291666
+faxle.ltire.static_bpos.x
+-4.291666
+raxle.rtire.static_bpos.x
+4.291666
+raxle.ltire.static_bpos.x
+-4.291666
+faxle.rtire.static_bpos.y
+-3.800000
+faxle.ltire.static_bpos.y
+-3.800000
+raxle.rtire.static_bpos.y
+-3.800000
+raxle.ltire.static_bpos.y
+-3.800000
+faxle.rtire.static_bpos.z
+6.100000
+faxle.ltire.static_bpos.z
+6.100000
+raxle.rtire.static_bpos.z
+-5.500000
+raxle.ltire.static_bpos.z
+-5.500000
+Scrape point 1 body axis x,y,z
+-3.671875,0.000000,9.195312
+Scrape point 2 body axis x,y,z
+3.667969,0.000000,9.195312
+Scrape point 3 body axis x,y,z
+-3.671875,2.562500,9.195312
+Scrape point 4 body axis x,y,z
+3.667969,2.562500,9.195312
+Scrape point 5 body axis x,y,z
+-2.605469,5.230469,1.894531
+Scrape point 6 body axis x,y,z
+2.605469,5.230469,1.894531
+Scrape point 7 body axis x,y,z
+-2.144531,5.230469,-0.796875
+Scrape point 8 body axis x,y,z
+2.097656,5.230469,-0.796875
+Scrape point 9 body axis x,y,z
+-3.671875,2.816406,-9.199219
+Scrape point 10 body axis x,y,z
+3.667969,2.816406,-9.199219
+Scrape point 11 body axis x,y,z
+-3.671875,0.000000,-9.199219
+Scrape point 12 body axis x,y,z
+3.667969,0.000000,-9.199219
+Instrument Cluster
+powerbig
+Wave File
+bfootf.wav
+bfootu.wav
+bfootd.wav
+Number of Lights
+11
+Light 0 type
+0
+Light 0 body axis pos x,y,z (ft), bitmap radius (ft)
+-2.421875,1.862500,8.695312,1.250000
+Light 0 heading (rad), pitch (rad), heading spin speed (rad/sec)
+0.000000,-0.174533,0.000000
+Light 0 cone: length (ft), base radius (ft), rim radius (ft), texture name
+75.000000,0.700000,11.000000,litefuzz.raw
+Light 0 source: bitmap name
+headlite.raw
+Light 0 ms on, ms off (0 if light doesn't blink)
+0,0
+Light 1 type
+0
+Light 1 body axis pos x,y,z (ft), bitmap radius (ft)
+2.417969,1.862500,8.695312,1.250000
+Light 1 heading (rad), pitch (rad), heading spin speed (rad/sec)
+0.000000,-0.174533,0.000000
+Light 1 cone: length (ft), base radius (ft), rim radius (ft), texture name
+75.000000,0.700000,11.000000,litefuzz.raw
+Light 1 source: bitmap name
+headlite.raw
+Light 1 ms on, ms off (0 if light doesn't blink)
+0,0
+Light 2 type
+1
+Light 2 body axis pos x,y,z (ft), bitmap radius (ft)
+-3.371875,1.600000,-9.299219,1.000000
+Light 2 heading (rad), pitch (rad), heading spin speed (rad/sec)
+3.403392,0.000000,0.000000
+Light 2 cone: length (ft), base radius (ft), rim radius (ft), texture name
+0.000000,0.000000,0.000000,redfuzz.raw
+Light 2 source: bitmap name
+brltford.raw
+Light 2 ms on, ms off (0 if light doesn't blink)
+0,0
+Light 3 type
+1
+Light 3 body axis pos x,y,z (ft), bitmap radius (ft)
+3.367969,1.600000,-9.299219,1.000000
+Light 3 heading (rad), pitch (rad), heading spin speed (rad/sec)
+2.879793,0.000000,0.000000
+Light 3 cone: length (ft), base radius (ft), rim radius (ft), texture name
+0.000000,0.000000,0.000000,redfuzz.raw
+Light 3 source: bitmap name
+brltford.raw
+Light 3 ms on, ms off (0 if light doesn't blink)
+0,0
+Light 4 type
+1
+Light 4 body axis pos x,y,z (ft), bitmap radius (ft)
+0.000000,4.675000,-0.492000,0.800000
+Light 4 heading (rad), pitch (rad), heading spin speed (rad/sec)
+3.141593,0.349066,0.000000
+Light 4 cone: length (ft), base radius (ft), rim radius (ft), texture name
+0.000000,0.000000,0.000000,redfuzz.raw
+Light 4 source: bitmap name
+brlttcab.raw
+Light 4 ms on, ms off (0 if light doesn't blink)
+0,0
+Light 5 type
+3
+Light 5 body axis pos x,y,z (ft), bitmap radius (ft)
+-1.900000,5.000000,-0.500000,0.700000
+Light 5 heading (rad), pitch (rad), heading spin speed (rad/sec)
+-0.104720,-0.069813,0.000000
+Light 5 cone: length (ft), base radius (ft), rim radius (ft), texture name
+40.000000,0.400000,3.000000,litefuzz.raw
+Light 5 source: bitmap name
+headlite.raw
+Light 5 ms on, ms off (0 if light doesn't blink)
+0,0
+Light 6 type
+3
+Light 6 body axis pos x,y,z (ft), bitmap radius (ft)
+-0.700000,5.100000,-0.500000,0.700000
+Light 6 heading (rad), pitch (rad), heading spin speed (rad/sec)
+-0.052360,-0.052360,0.000000
+Light 6 cone: length (ft), base radius (ft), rim radius (ft), texture name
+40.000000,0.400000,3.000000,litefuzz.raw
+Light 6 source: bitmap name
+headlite.raw
+Light 6 ms on, ms off (0 if light doesn't blink)
+0,0
+Light 7 type
+3
+Light 7 body axis pos x,y,z (ft), bitmap radius (ft)
+0.700000,5.100000,-0.500000,0.700000
+Light 7 heading (rad), pitch (rad), heading spin speed (rad/sec)
+0.052360,-0.052360,0.000000
+Light 7 cone: length (ft), base radius (ft), rim radius (ft), texture name
+40.000000,0.400000,3.000000,litefuzz.raw
+Light 7 source: bitmap name
+headlite.raw
+Light 7 ms on, ms off (0 if light doesn't blink)
+0,0
+Light 8 type
+3
+Light 8 body axis pos x,y,z (ft), bitmap radius (ft)
+1.850000,5.000000,-0.500000,0.700000
+Light 8 heading (rad), pitch (rad), heading spin speed (rad/sec)
+0.104720,-0.069813,0.000000
+Light 8 cone: length (ft), base radius (ft), rim radius (ft), texture name
+40.000000,0.400000,3.000000,litefuzz.raw
+Light 8 source: bitmap name
+headlite.raw
+Light 8 ms on, ms off (0 if light doesn't blink)
+0,0
+Light 9 type
+5
+Light 9 body axis pos x,y,z (ft), bitmap radius (ft)
+-3.371875,0.900000,-9.299219,0.600000
+Light 9 heading (rad), pitch (rad), heading spin speed (rad/sec)
+3.403392,0.000000,0.000000
+Light 9 cone: length (ft), base radius (ft), rim radius (ft), texture name
+0.000000,0.000000,0.000000,litefuzz.raw
+Light 9 source: bitmap name
+brltrv.raw
+Light 9 ms on, ms off (0 if light doesn't blink)
+0,0
+Light 10 type
+5
+Light 10 body axis pos x,y,z (ft), bitmap radius (ft)
+3.367969,0.900000,-9.299219,0.600000
+Light 10 heading (rad), pitch (rad), heading spin speed (rad/sec)
+2.879793,0.000000,0.000000
+Light 10 cone: length (ft), base radius (ft), rim radius (ft), texture name
+0.000000,0.000000,0.000000,litefuzz.raw
+Light 10 source: bitmap name
+brltrv.raw
+Light 10 ms on, ms off (0 if light doesn't blink)
+0,0
