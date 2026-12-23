@@ -6,9 +6,7 @@ The sample truck of the destructible trucks specification
 
 TDESTR21.POD holds the truck twice:
 - TRUCK\TDESTR21.TR2: a frame and twelve parts that hang, bend and come off, with engine
-  sounds of its own and two US flags on poles in the rear corners of the bed. The
-  flags wave in the next versions of OpenMTM2 and OpenMetalCrush; 0.8.2 shows the poles
-  without them.
+  sounds of its own and two US flags on poles in the rear corners of the bed.
 - TRUCK\TDESTR21.TRK: the same truck in one piece and without the poles, for MTM2 and
   other games that do not read .TR2 files. A game that does lists only the .TR2.
 
