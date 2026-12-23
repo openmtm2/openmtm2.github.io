@@ -4,7 +4,7 @@ Status: draft open specification, 2026-12-20
 Revised: 2026-12-20: parts are a visual change only, with no hit points or mass of the author's choosing (6.5, 6.6, 6.7); the open questions decided (13); the idea credited to LegendOfWii92 (2).
 Revised: 2026-12-22: the direction of a hinge's angle corrected (6.2); it was described the wrong way round, and the example's values, which open outwards, are unchanged.
 Revised: 2026-12-23: a truck may name its own engine sounds (4.4, 5.4); the suggested defaults for parts coming off and bending updated to what OpenMTM2 and OpenMetalCrush do (6.4, 6.5).
-Revised: 2026-12-23: a truck may fly flags that wave (5.5); a draft, which no engine draws yet.
+Revised: 2026-12-23: a truck may fly flags that wave (5.5); a draft, which OpenMTM2 and OpenMetalCrush draw in their development versions.
 Applies to: Monster Truck Madness 2 trucks, for any engine or tool that reads or writes them (OpenMTM2, OpenMetalCrush, Community Patch 4, truck viewers, POD tools)
 Maintained by: the OpenMTM2 project
 
@@ -153,7 +153,7 @@ Horns, tires, suspension and crashes are not in this version.
 
 ### 5.5 Flags
 
-*Draft (2026-12-23): no engine draws these yet, and the keys may change until one does.*
+*Draft (2026-12-23): OpenMTM2 and OpenMetalCrush draw these in their development versions; the keys may change until a release does.*
 
 A `.TR2` MAY fly up to **4** flags. A reader MUST take the first 4 and ignore the rest. Each flag is a **block** that starts with `truckFlagTextureName`; the other keys MAY follow it in any order, and belong to it until the next `truckFlagTextureName` or the first label that is not a `flag` key. A `flag` key outside a block is ignored.
 
@@ -397,8 +397,8 @@ POD tools (KPod, JPod, JSPod, KPodman) show a `.TR2` as a text entry like a `.TR
 - **OpenMTM2** (`src/worker/truck-build.js`) and **OpenMetalCrush** (`omc-assets` `truck.rs`): the catalogue lists `.TR2`; the frame is the `body` part and each destructible part a part of its own role, with its levels of detail, offset, pivot, hinge and lamps.
 - **Damage**: the per-zone dent lists for every part (OpenMTM2 `game/crash-damage.js`, OpenMetalCrush `omc-rules` `crash_damage`); the parts' fixed pools beside the wheels' in Combat's core, which Deathmatch and Loose Wheels share (`game/extensions/combat-core.js`, `omc-rules` `extensions::combat`), kept apart from the truck's own, and the classic rule for races with crash damage on.
 - **Loose objects, network and replays**: a part off is thrown as a lost wheel is; the 16-bit mask travels with the lost wheels and is kept in replays. A replay saved to classic MTM2 uses the `.TRK` twin, or is refused without one.
-- **Engine sounds**: each truck's loops and gear changes by the names its manifest gives, the stock ones where it gives none (OpenMTM2 `audio/truck-audio.js`, OpenMetalCrush `omc-audio` `truck`).
-- **Flags** (5.5): not started. The cloth is worked out where the drawing is, beside the dented bodies' vertices, never in the simulation.
+- **Engine sounds**: each truck's loops and gear changes by the names its manifest gives, the stock ones where it gives none (OpenMTM2 `audio/truck-audio.js`, OpenMetalCrush `omc-audio` `truck`), with a switch in Options, Advanced that keeps every truck on the stock ones.
+- **Flags** (5.5): the cloth is worked out where the drawing is, never in the simulation (OpenMTM2 `game/flag-cloth.js` and `render/truck-flags.js`, OpenMetalCrush `omc-rules` `flag_cloth` and `truck_flags`).
 - **JSTruckViewer**: shows the frame and parts, each part's zones and pivot, and a control to knock parts off.
 
 ## 13. Decisions
