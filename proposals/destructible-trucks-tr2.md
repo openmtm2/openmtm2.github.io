@@ -4,6 +4,7 @@ Status: draft open specification, 2026-12-20
 Revised: 2026-12-20: parts are a visual change only, with no hit points or mass of the author's choosing (6.5, 6.6, 6.7); the open questions decided (13); the idea credited to LegendOfWii92 (2).
 Revised: 2026-12-22: the direction of a hinge's angle corrected (6.2); it was described the wrong way round, and the example's values, which open outwards, are unchanged.
 Revised: 2026-12-23: a truck may name its own engine sounds (4.4, 5.4); the suggested defaults for parts coming off and bending updated to what OpenMTM2 and OpenMetalCrush do (6.4, 6.5).
+Revised: 2026-12-23: a truck may fly flags that wave (5.5); a draft, which no engine draws yet.
 Applies to: Monster Truck Madness 2 trucks, for any engine or tool that reads or writes them (OpenMTM2, OpenMetalCrush, Community Patch 4, truck viewers, POD tools)
 Maintained by: the OpenMTM2 project
 
@@ -13,13 +14,13 @@ This is an open specification. Anyone may implement it, in any engine or tool, w
 
 Today an MTM2 truck's body is one model. Crash damage dents it, but nothing ever comes off it except, in OpenMTM2's Combat, Deathmatch and Loose Wheels modes, the wheels and axles, which are separate models in every truck already. This proposal lets a truck's body be split into parts that can be knocked off:
 
-- **A new file, `TRUCK\<name>.TR2`.** It is an MTM2.1 truck manifest in every respect but three: its first line is `MTM2.2 truckName`, it may name **destructible parts**, and it may name its own **engine sounds**. MTM2, Community Patch 3 and 4, and OpenMTM2 before this proposal list only `.TRK` files, so they never see a `.TR2` truck and never load it wrongly.
+- **A new file, `TRUCK\<name>.TR2`.** It is an MTM2.1 truck manifest in every respect but four: its first line is `MTM2.2 truckName`, it may name **destructible parts**, it may name its own **engine sounds**, and it may fly **flags**. MTM2, Community Patch 3 and 4, and OpenMTM2 before this proposal list only `.TRK` files, so they never see a `.TR2` truck and never load it wrongly.
 - **The frame first.** The classic `truckModelBaseName` names the part that never comes off: the frame, chassis or cage. It is the first model the file names.
 - **Then the parts.** Each destructible part is a block that starts with the new key `truckPartModelBaseName` and may carry a few optional keys of its own: where it sits, how it hangs, which damage zones reach it, and which lamps go with it.
 - **A fibreglass body.** Parts are a visual change only. A truck that loses its hood or a door races on exactly as before, unlike one that loses a wheel. The file carries nothing that could change how a truck drives or how much it takes, so no author can give a truck an advantage with it.
 - **Parts are modelled in place.** By default a part's BIN uses the frame's own axes and origin, so a body cut in two in a modelling tool works as it is. An offset moves a part, so one model can be used twice.
-
 - **An engine of its own.** Five optional keys name the truck's engine loops and gear change sounds, which today are the same for every truck (5.4). They change what is heard, never how the truck drives. A `.TR2` may use them with or without parts.
+- **Flags that wave.** A picture, a place and a size are all the author gives; the engine makes the cloth and moves it (5.5).
 
 Trucks that use none of this are unchanged and keep loading everywhere as before.
 
@@ -41,6 +42,8 @@ hood.bin
 It showed that a body cut along its panel lines still draws as one truck when both pieces share the body's origin, and that a monster truck's fibreglass body can come apart around a frame that does not. It also shows why a new key and a new file are needed: every existing reader keeps one value per key, so a stock engine or tool reading that file takes one of the two names as the whole body and loses the other.
 
 **Engine sounds.** Every MTM2 truck sounds the same: the game plays the same engine recordings for all of them, and a truck author who wants another engine can only replace the stock files, which changes every truck at once. A `.TR2` is read only by engines that know it, so it is the place to let a truck bring its own.
+
+**Flags.** Real monster trucks fly flags from poles in the bed. A TRK can only hold a stiff one, as part of the body's model. Its cloth has to follow the truck's speed, turns and jumps to look right, which a model cannot say but an engine can work out for next to nothing.
 
 ## 3. Conventions
 
@@ -112,7 +115,7 @@ The first non-blank line of a `.TR2` MUST begin with `MTM2.2` (in practice `MTM2
 
 ### 5.3 What is the same as MTM2.1
 
-Everything not named in 5.4 and section 6 is exactly MTM2.1: the display name on the second line, the tires, axle, textures, axle bar and driveshaft offsets, the four wheel anchors, the 12 scrape points, the instrument cluster, the wave files, the lights and `superiorAxlebarOffset`, with the same labels, values and order. Unknown labels are kept and ignored, as today.
+Everything not named in 5.4, 5.5 and section 6 is exactly MTM2.1: the display name on the second line, the tires, axle, textures, axle bar and driveshaft offsets, the four wheel anchors, the 12 scrape points, the instrument cluster, the wave files, the lights and `superiorAxlebarOffset`, with the same labels, values and order. Unknown labels are kept and ignored, as today.
 
 ### 5.4 Engine sounds
 
@@ -147,6 +150,44 @@ v8shift.wav
 - **Only sound.** They MUST NOT change the truck's engine, gears or revs. Everyone who has the truck hears its sounds from it, over the network and in replays; nothing more is sent or recorded. An engine MAY give the player a switch that keeps every truck on the stock sounds.
 
 Horns, tires, suspension and crashes are not in this version.
+
+### 5.5 Flags
+
+*Draft (2026-12-23): no engine draws these yet, and the keys may change until one does.*
+
+A `.TR2` MAY fly up to **4** flags. A reader MUST take the first 4 and ignore the rest. Each flag is a **block** that starts with `truckFlagTextureName`; the other keys MAY follow it in any order, and belong to it until the next `truckFlagTextureName` or the first label that is not a `flag` key. A `flag` key outside a block is ignored.
+
+| Label | Value | Default | Meaning |
+|---|---|---|---|
+| `truckFlagTextureName` | a texture's name | required | The flag's picture. |
+| `flagPos` | `x,y,z` ft | required | The flag's top corner at the pole, in body axes. |
+| `flagPole` | `x,y,z` | `0,1,0` | The way the pole points, from its foot to its top, in body axes; its length does not matter. A pole that leans back has a negative z. |
+| `flagSize` | `length,height` ft | `3,2` | How far the cloth reaches from the pole, and how far it runs down it. Each is held to 0.25 to 8 ft. |
+| `flagPart` | a part's number | none | The part the flag is fixed to, counted from 0 in the order the file names them. Without it the flag is on the frame. |
+
+```text
+truckFlagTextureName
+usflag.raw
+flagPos
+-3.100000,6.580845,-10.344647
+flagPole
+0.000000,0.965926,-0.258819
+flagSize
+4.750000,2.500000
+flagPart
+10
+```
+
+- **The picture** is found as any texture of the truck is, by its stem: `ART\<stem>.PNG` or `.TGA` where the engine reads them, and otherwise `ART\<stem>.RAW` with its `.ACT`. The usual rules for such files hold, so the picture is square whatever the flag's shape, and `flagSize` gives the shape back. The whole picture covers the flag once: its left edge at the pole, its top edge up. The other side of the cloth shows the same picture seen through it, so its left edge is at the pole there too.
+- **Holes.** Where a PNG or TGA is less than half opaque there is no cloth, which makes a pennant or a torn edge. A `.RAW` flag is whole: its index 0 is a colour like any other.
+- **The pole is not part of the flag.** It belongs in the frame's model or, better, in a part of its own (6.2) that `flagPart` names. The flag's edge runs from `flagPos` down the pole, against `flagPole`, by the flag's height, and stays on that line whatever the cloth does. A `flagPole` of no length is `0,1,0`.
+- **With its part.** A flag fixed to a part hangs with it, its edge turned with the hinge, and goes with it when it comes off. An engine MAY stop drawing it then. A repair brings it back with the part. A `flagPart` that names no part leaves the flag on the frame.
+- **How it moves** is the engine's own, but a flag SHOULD hang down when the truck stands still, stream out against the way its pole moves through the air, and swing with turns and jumps, all from the motion of the place it is fixed to. A flag turned over with its truck still falls downwards in the world. It SHOULD move the same at any frame rate and stand still while the race is paused.
+- **What is enough.** A line of 8 points trailing from the pole, each kept at its distance from the one before it, pushed by gravity and by the air going past, carries the whole flag; a ripple that grows toward the free end and quickens with the speed does the rest, on a mesh of about 9 by 4 points. As the line droops the cloth gathers toward it, so no corner hangs farther below `flagPos` than the flag's diagonal, as with real cloth. A prototype of the motion alone moved 24 such flags in 0.03 ms a frame, against 1.3 ms for cloth of 12 by 8 points (JavaScript, one core of an Apple M5).
+- **Only a sight.** A flag has no mass, no collision and no damage of its own, and MUST NOT change how the truck drives. Nothing about it is sent over the network or kept in a replay: each machine moves its own, so two players may see it wave differently. An engine MAY let the cloth pass through the truck, and MAY leave far flags still or out of its shadows and reflections.
+- **When something is missing.** A flag without its picture or its `flagPos` is left out and SHOULD be reported; the others stay.
+- **Where the blocks go.** After the frame's `truckModelBaseName` and its value. A flag's label ends a part's block, as any label that is not a `part` key does. A reader MUST take the five labels as ending a `Wave File` run (5.4). A writer SHOULD put the flags after the last part and before `tireModelBaseName`. A reader that does not know them passes over them as unknown labels, and the truck shows its pole without a flag.
+- **Only in a `.TR2`**, as the engine sounds are.
 
 ## 6. Parts
 
@@ -220,7 +261,7 @@ A part has no effect on how the truck drives: its mass, collision hull and hull 
 
 ## 7. Example
 
-[`examples/TDESTR21.POD`](examples/TDESTR21.POD) is a whole truck to try: LegendOfWii92's Total Destruction, a frame and ten parts, with a hood and a tailgate that hang and engine sounds of its own (5.4), and the `.TRK` of the same truck in one piece ([credits](examples/TDESTR21.txt)).
+[`examples/TDESTR21.POD`](examples/TDESTR21.POD) is a whole truck to try: LegendOfWii92's Total Destruction, a frame and twelve parts, with a hood and a tailgate that hang, engine sounds of its own (5.4) and two flags on poles that come off (5.5), and the `.TRK` of the same truck in one piece, without the poles ([credits](examples/TDESTR21.txt)).
 
 [`examples/BIGFOOT.TR2`](examples/BIGFOOT.TR2) is the stock Bigfoot's manifest (`TRUCK2.POD`, `TRUCK\BIGFOOT.TRK`) made destructible: the header and the display name changed, the body renamed to its frame `bfframe`, and six parts added after it. Everything from `tireModelBaseName` on is the stock file's, unchanged.
 
@@ -305,7 +346,8 @@ The zone numbers and hinge angles are this truck's: a writer reads the zones off
 6. Build each part's per-zone dent lists as the body's; work out each part's zones (6.4).
 7. Draw parts at their offsets with the frame, hanging where hinged; give listed lamps to their part.
 8. Play the engine sounds the file names in place of the stock ones, each on its own (5.4), and end a `Wave File` run at their labels.
-9. Take parts off and put them back by the engine's own rule (6.5, 6.6), the same for every truck, with no effect on how it drives, and send and record which are off (a 16-bit mask per truck) where lost wheels are sent and recorded.
+9. Build each flag from its picture, place and size, at most 4, and move it with the frame or its part (5.5).
+10. Take parts off and put them back by the engine's own rule (6.5, 6.6), the same for every truck, with no effect on how it drives, and send and record which are off (a 16-bit mask per truck) where lost wheels are sent and recorded.
 
 ## 9. Writer guidance
 
@@ -318,6 +360,9 @@ The zone numbers and hinge angles are this truck's: a writer reads the zones off
 - Keep part names unique in the POD: `MODELS\` is shared by every mounted truck. So is `SOUND\`: give engine sounds names of their own, and never a stock one, or every truck changes.
 - Name all three engine loops, from the same engine. One of them beside two stock loops sounds like two engines.
 - Record the running loop at steady revs, as the engine should sound at 3700 rpm in the game. Make the throttle loop from the engine pulling hard at the same revs, sped up 1.54 times (its pitch raised with it), because the game plays that loop at 0.65 speed. The idle loop is heard exactly as recorded.
+- Stretch a flag's picture to a square before saving it: 1024 by 1024 as a PNG, 256 by 256 as a `.RAW`. Ship the `.RAW` and `.ACT` too, for engines and settings that do not use the PNG.
+- Put a flag where it has room: behind the cab with its lower edge above the bed, or on poles that stand in the rear corners of the bed, just ahead of the tailgate, and lean back a little (15 degrees), as real trucks often fly them. Put such a pole's hinge where it passes the tailgate's top edge, so it folds back over the tailgate and not through it. A parked flag hangs as far below its top corner as its diagonal: 5.4 ft for one of 4.75 by 2.5 ft.
+- Two poles alike are one model named by two parts, each with its `partOffset`.
 - Match the loudness of the stock recordings (4.4), so the truck is neither lost among the others nor louder than them.
 - Use mono recordings, since the other trucks are heard from where they are, and set each loop's points in its `.KLP` (`1 0 0` loops the whole file) so it repeats without a click.
 
@@ -344,6 +389,8 @@ POD tools (KPod, JPod, JSPod, KPodman) show a `.TR2` as a text entry like a `.TR
 - **Names for the engine sounds, and no volumes or rev figures.** Swapping the recordings is all it takes for a truck to sound like another engine, and every engine keeps its own mix. A volume in the file would let one truck drown out the rest.
 - **The sounds in the `.TR2` only.** A TRK with these keys after its `Wave File` would have them read as announcer clips by every older reader.
 
+- **A picture, a place and a size for a flag, and no model.** An animated model would wave the same whether the truck is parked, racing or upside down, and would take several models for each flag. Real cloth costs some forty times as much as a line of points for folds nobody sees at speed. Leaving the cloth to the engine also lets each one do better later with the same files.
+
 ## 12. Implementation in the OpenMTM2 projects
 
 - **OpenPhotex**: the manifest dialect `MTM2.2` (`truck/mtm-trk`), the frame and the part blocks with their keys and defaults, and a writer for `.TR2`; `.TR2` listed as a truck manifest. The engine sound names (5.4) are read and written with them. It stays neutral: no damage rules.
@@ -351,6 +398,7 @@ POD tools (KPod, JPod, JSPod, KPodman) show a `.TR2` as a text entry like a `.TR
 - **Damage**: the per-zone dent lists for every part (OpenMTM2 `game/crash-damage.js`, OpenMetalCrush `omc-rules` `crash_damage`); the parts' fixed pools beside the wheels' in Combat's core, which Deathmatch and Loose Wheels share (`game/extensions/combat-core.js`, `omc-rules` `extensions::combat`), kept apart from the truck's own, and the classic rule for races with crash damage on.
 - **Loose objects, network and replays**: a part off is thrown as a lost wheel is; the 16-bit mask travels with the lost wheels and is kept in replays. A replay saved to classic MTM2 uses the `.TRK` twin, or is refused without one.
 - **Engine sounds**: each truck's loops and gear changes by the names its manifest gives, the stock ones where it gives none (OpenMTM2 `audio/truck-audio.js`, OpenMetalCrush `omc-audio` `truck`).
+- **Flags** (5.5): not started. The cloth is worked out where the drawing is, beside the dented bodies' vertices, never in the simulation.
 - **JSTruckViewer**: shows the frame and parts, each part's zones and pivot, and a control to knock parts off.
 
 ## 13. Decisions
@@ -368,3 +416,4 @@ Questions the first draft left open, as decided by the OpenMTM2 project (2026-12
 Decided since (2026-12-23):
 
 8. **Engine sounds** are the three loops and the two gear changes the game already has, by name only (5.4). Other sounds of a truck (horn, tires, crashes) are not in this version.
+9. **Flags** (draft) are drawn by the engine from a picture, up to 4 a truck, with a straight edge along a pole that may lean. Wind from the weather is left to each engine.

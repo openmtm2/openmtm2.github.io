@@ -5,18 +5,19 @@ The sample truck of the destructible trucks specification
 (https://github.com/openmtm2/openmtm2.github.io/blob/main/proposals/destructible-trucks-tr2.md).
 
 TDESTR21.POD holds the truck twice:
-- TRUCK\TDESTR21.TR2: a frame and ten parts that hang, bend and come off, with engine
-  sounds of its own.
-- TRUCK\TDESTR21.TRK: the same truck in one piece, for MTM2 and other games that do not
-  read .TR2 files. A game that does lists only the .TR2.
+- TRUCK\TDESTR21.TR2: a frame and twelve parts that hang, bend and come off, with engine
+  sounds of its own and two US flags on poles in the rear corners of the bed. No game
+  draws the flags yet (section 5.5 of the specification is a draft): the poles show without them.
+- TRUCK\TDESTR21.TRK: the same truck in one piece and without the poles, for MTM2 and
+  other games that do not read .TR2 files. A game that does lists only the .TR2.
 
 It is mounted as any truck POD. It uses the axle, shock and headlight files of MTM2's own
 TRUCK2.POD and STARTUP.POD, which are not in it; OpenMTM2's free pack has its own.
 
 Credits
 - Truck and its parts: LegendOfWii92.
-- Where the parts turn and which hits reach them, and the one-piece body put together from
-  the parts: the OpenMTM2 project.
+- Where the parts turn and which hits reach them, the one-piece body put together from the
+  parts, the flag poles and the flag's picture: the OpenMTM2 project.
 - Engine sounds, cut from recordings on freesound.org released under CC0:
   Muscle_Idle, Revving and Revving_2 by FreeCarSoundsGaming (sounds 535038, 535041, 535040)
   and S011_Gear_Change_Mono by Pol (sound 385936).
