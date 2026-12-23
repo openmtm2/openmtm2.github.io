@@ -3,6 +3,7 @@
 Status: draft open specification, 2026-12-20
 Revised: 2026-12-20: parts are a visual change only, with no hit points or mass of the author's choosing (6.5, 6.6, 6.7); the open questions decided (13); the idea credited to LegendOfWii92 (2).
 Revised: 2026-12-22: the direction of a hinge's angle corrected (6.2); it was described the wrong way round, and the example's values, which open outwards, are unchanged.
+Revised: 2026-12-23: a truck may name its own engine sounds (4.4, 5.4); the suggested defaults for parts coming off and bending updated to what OpenMTM2 and OpenMetalCrush do (6.4, 6.5).
 Applies to: Monster Truck Madness 2 trucks, for any engine or tool that reads or writes them (OpenMTM2, OpenMetalCrush, Community Patch 4, truck viewers, POD tools)
 Maintained by: the OpenMTM2 project
 
@@ -12,11 +13,13 @@ This is an open specification. Anyone may implement it, in any engine or tool, w
 
 Today an MTM2 truck's body is one model. Crash damage dents it, but nothing ever comes off it except, in OpenMTM2's Combat, Deathmatch and Loose Wheels modes, the wheels and axles, which are separate models in every truck already. This proposal lets a truck's body be split into parts that can be knocked off:
 
-- **A new file, `TRUCK\<name>.TR2`.** It is an MTM2.1 truck manifest in every respect but two: its first line is `MTM2.2 truckName`, and it may name **destructible parts**. MTM2, Community Patch 3 and 4, and OpenMTM2 before this proposal list only `.TRK` files, so they never see a `.TR2` truck and never load it wrongly.
+- **A new file, `TRUCK\<name>.TR2`.** It is an MTM2.1 truck manifest in every respect but three: its first line is `MTM2.2 truckName`, it may name **destructible parts**, and it may name its own **engine sounds**. MTM2, Community Patch 3 and 4, and OpenMTM2 before this proposal list only `.TRK` files, so they never see a `.TR2` truck and never load it wrongly.
 - **The frame first.** The classic `truckModelBaseName` names the part that never comes off: the frame, chassis or cage. It is the first model the file names.
 - **Then the parts.** Each destructible part is a block that starts with the new key `truckPartModelBaseName` and may carry a few optional keys of its own: where it sits, how it hangs, which damage zones reach it, and which lamps go with it.
 - **A fibreglass body.** Parts are a visual change only. A truck that loses its hood or a door races on exactly as before, unlike one that loses a wheel. The file carries nothing that could change how a truck drives or how much it takes, so no author can give a truck an advantage with it.
 - **Parts are modelled in place.** By default a part's BIN uses the frame's own axes and origin, so a body cut in two in a modelling tool works as it is. An offset moves a part, so one model can be used twice.
+
+- **An engine of its own.** Five optional keys name the truck's engine loops and gear change sounds, which today are the same for every truck (5.4). They change what is heard, never how the truck drives. A `.TR2` may use them with or without parts.
 
 Trucks that use none of this are unchanged and keep loading everywhere as before.
 
@@ -36,6 +39,8 @@ hood.bin
 ```
 
 It showed that a body cut along its panel lines still draws as one truck when both pieces share the body's origin, and that a monster truck's fibreglass body can come apart around a frame that does not. It also shows why a new key and a new file are needed: every existing reader keeps one value per key, so a stock engine or tool reading that file takes one of the two names as the whole body and loses the other.
+
+**Engine sounds.** Every MTM2 truck sounds the same: the game plays the same engine recordings for all of them, and a truck author who wants another engine can only replace the stock files, which changes every truck at once. A `.TR2` is read only by engines that know it, so it is the place to let a truck bring its own.
 
 ## 3. Conventions
 
@@ -70,6 +75,25 @@ This section is the baseline MTM2.2 extends. It comes from the OpenMTM2 project'
 
 Combat, Deathmatch and Loose Wheels give every truck hit points: the whole truck (1000 at Normal toughness), the engine (300), the gearbox (300) and each wheel (250). A hit is measured by how much the truck's velocity changes, shared out by where it came from. A wheel whose pool is empty comes off on the next hit to its corner and is thrown as a loose object (a box of the tire's size, 12 slugs); a wreck tears an axle away with its wheels, bars, shocks and driveshaft. A repair (the Crash Damage key, credits, the pit crew) puts wheels back and takes the dents out. Lost wheels travel over the network and are kept in replays.
 
+### 4.4 Engine sounds
+
+The game's sounds are `SOUND\<name>.WAV`, each with an optional `SOUND\<name>.KLP` beside it that holds its loop points. A truck's engine is made of five of them, named in the program and not in the TRK:
+
+| Sound | Stock file | When it plays |
+|---|---|---|
+| Idle loop | `STARTIDL` | Alone below 1000 rpm, fading out by 3000 rpm |
+| Running loop | `M1-2-M2` | From 1000 rpm up, the louder of the two running loops off the throttle |
+| Throttle loop | `ACCEL3B` | From 1000 rpm up, louder with the throttle and near the top of the revs |
+| First to second gear | `2NDGEAR` | Once, at the change |
+| Second to third gear | `3RDGEAR` | Once, at the change |
+
+The three loops play all the time, each started at a random point, and every frame the game sets how loud and how fast each one plays (`0x41e030`):
+
+- **Speed.** With `f` the revs divided by 3700, the rate is `1 + 0.5 (f - 1)`, or `1 / (1 + 0.5 (1/f - 1))` when `f` is below 1, held to 0.625 to 1.6, with a random wobble of up to 0.07. The running loop plays at that rate, the throttle loop at **0.65** of it, and the idle loop at its own speed whatever the revs.
+- **Loudness** follows the revs and the throttle, as the table says. The recordings themselves are at about -12 dBFS RMS (idle), -5.6 (running) and -2.5 (throttle).
+
+The TRK's `Wave File` names are not engine sounds: they are the three clips the announcer says the truck's name with.
+
 ## 5. The `.TR2` file
 
 ### 5.1 Where it is
@@ -88,7 +112,41 @@ The first non-blank line of a `.TR2` MUST begin with `MTM2.2` (in practice `MTM2
 
 ### 5.3 What is the same as MTM2.1
 
-Everything not named in section 6 is exactly MTM2.1: the display name on the second line, the tires, axle, textures, axle bar and driveshaft offsets, the four wheel anchors, the 12 scrape points, the instrument cluster, the wave files, the lights and `superiorAxlebarOffset`, with the same labels, values and order. Unknown labels are kept and ignored, as today.
+Everything not named in 5.4 and section 6 is exactly MTM2.1: the display name on the second line, the tires, axle, textures, axle bar and driveshaft offsets, the four wheel anchors, the 12 scrape points, the instrument cluster, the wave files, the lights and `superiorAxlebarOffset`, with the same labels, values and order. Unknown labels are kept and ignored, as today.
+
+### 5.4 Engine sounds
+
+A `.TR2` MAY name any of the sounds of section 4.4 for its own truck:
+
+| Label | Value | Default | Meaning |
+|---|---|---|---|
+| `engineIdleSound` | a sound's name | `startidl.wav` | The idle loop. |
+| `engineRunSound` | a sound's name | `m1-2-m2.wav` | The running loop. |
+| `engineThrottleSound` | a sound's name | `accel3b.wav` | The throttle loop. |
+| `engineSecondGearSound` | a sound's name, or `none` | `2ndgear.wav` | The change from first to second gear. |
+| `engineThirdGearSound` | a sound's name, or `none` | `3rdgear.wav` | The change from second to third gear. |
+
+```text
+engineIdleSound
+v8idle.wav
+engineRunSound
+v8run.wav
+engineThrottleSound
+v8pull.wav
+engineSecondGearSound
+v8shift.wav
+engineThirdGearSound
+v8shift.wav
+```
+
+- **The file.** A name is that of a file in `SOUND\`, with no path; `.wav` MAY be left out. Its loop points come from the `.KLP` of the same stem, and without one a loop repeats the whole recording. A reader MUST play uncompressed PCM WAV files, 8 or 16 bits, at any sample rate from 11025 to 48000 Hz. An engine that also finds other formats by a sound's name (OpenMTM2: `.OGG` and `.MP3`) does so here too.
+- **How it plays.** A named sound takes the stock one's place and nothing else changes: the same rates, loudness, echo, distance fade and place in the mix as section 4.4 or the engine's own rule gives the stock sound. The file carries no volume and no rev figures.
+- **Each key stands alone.** A key that is missing, or whose file is missing or cannot be played, leaves that one sound stock; a reader SHOULD say which file it did not find. `none` makes that gear change silent. For the three loops `none` is not a name: the sound stays stock.
+- **Where the keys go.** Anywhere after the frame's `truckModelBaseName` and its value (6.1), once each; if one is repeated the first counts. Inside a part's block (6.2) one ends the block, as any label that is not a `part` key does. A reader MUST take each of the five labels as ending a `Wave File` run, whose names go on until the next known label. A writer SHOULD put them right before `Instrument Cluster`, so a reader that does not know them passes over them as unknown labels and does not take them for announcer clips.
+- **Only in a `.TR2`.** A reader MUST NOT act on these labels in a `.TRK`, for the reason given in 5.2.
+- **Only sound.** They MUST NOT change the truck's engine, gears or revs. Everyone who has the truck hears its sounds from it, over the network and in replays; nothing more is sent or recorded. An engine MAY give the player a switch that keeps every truck on the stock sounds.
+
+Horns, tires, suspension and crashes are not in this version.
 
 ## 6. Parts
 
@@ -137,7 +195,7 @@ A lamp listed in `partLights` is drawn with the part: it hangs with it, and once
 
 Damage reaches a part through the zones, as it reaches the body today. Without `partZones` a part's zones are those whose point lies within the zone's dent radius (2 ft for zones 1 to 4, 1.5 ft for zones 5 to 12) of the part's box, the box of its best level of detail at its offset. A part no zone reaches can never come off; a writer SHOULD then list its zones.
 
-Each level of detail of a part is dented as the body is: per zone, the vertices within the zone's radius of the zone's point, pushed by the same rule (section 4.2), whether or not the zone is in its `partZones`.
+Each level of detail of a part is dented as the body is: per zone, the vertices within the zone's radius of the zone's point, pushed by the same rule (section 4.2), whether or not the zone is in its `partZones`. An engine MAY bend the parts more than the frame, as fibreglass does; OpenMTM2 and OpenMetalCrush do (2.5 times the radius, twice the push, folded unevenly, at most 2.5 ft from where a vertex was built).
 
 ### 6.5 When a part comes off
 
@@ -145,8 +203,8 @@ Parts are a visual change only (section 1). When a part hangs and when it comes 
 
 Suggested defaults, which OpenMTM2 and OpenMetalCrush follow:
 
-- **With hit points** (Combat, Deathmatch, Loose Wheels): every part has the same pool, 200, whatever the race's toughness, worn by the hits that count on its zones as a wheel at that corner is worn (Combat's shares, at most 30 percent of the pool in one hit). It hangs from its hinge at half its pool and comes off on the next counted hit to one of its zones once the pool is empty. A landing never takes a part off. The pool is the engine's bookkeeping, shown nowhere, and takes nothing from the truck's own.
-- **Classic crash damage only** (crash damage on, no hit points): a part hangs from its hinge once one of its zones is at level 2 and comes off on a level 3 hit to one of its zones that was already at level 3.
+- **With hit points** (Combat, Deathmatch, Loose Wheels): every part has the same pool, 120, whatever the race's toughness, worn by the hits that count on its zones as a wheel at that corner is worn (Combat's shares, at most 40 percent of the pool in one hit). It hangs from its hinge once a third of its pool is gone and comes off on the next counted hit to one of its zones once the pool is empty. A landing never takes a part off. The pool is the engine's bookkeeping, shown nowhere, and takes nothing from the truck's own.
+- **Classic crash damage only** (crash damage on, no hit points): a part hangs from its hinge once one of its zones is at level 2 and comes off on a hit to one of its zones that was already hurt, one of the two at level 3 and the other at level 2 or more.
 
 Whether a part fixed to another (a light bar on a roof panel) comes off with it is each engine's to decide, by its own collision model.
 
@@ -161,6 +219,8 @@ Whatever repairs a truck's dents puts its parts back, at no cost: the Crash Dama
 A part has no effect on how the truck drives: its mass, collision hull and hull points are the frame's manifest values, as for any truck, with or without its parts. Whether an engine changes a truck's mass or hull as parts come off is each engine's to define; the file carries nothing that can, and OpenMTM2 and OpenMetalCrush change neither.
 
 ## 7. Example
+
+[`examples/TDESTR21.POD`](examples/TDESTR21.POD) is a whole truck to try: LegendOfWii92's Total Destruction, a frame and ten parts, with a hood and a tailgate that hang and engine sounds of its own (5.4), and the `.TRK` of the same truck in one piece ([credits](examples/TDESTR21.txt)).
 
 [`examples/BIGFOOT.TR2`](examples/BIGFOOT.TR2) is the stock Bigfoot's manifest (`TRUCK2.POD`, `TRUCK\BIGFOOT.TRK`) made destructible: the header and the display name changed, the body renamed to its frame `bfframe`, and six parts added after it. Everything from `tireModelBaseName` on is the stock file's, unchanged.
 
@@ -244,7 +304,8 @@ The zone numbers and hinge angles are this truck's: a writer reads the zones off
 5. Apply each block's keys, with the defaults of 6.2, to at most 16 parts.
 6. Build each part's per-zone dent lists as the body's; work out each part's zones (6.4).
 7. Draw parts at their offsets with the frame, hanging where hinged; give listed lamps to their part.
-8. Take parts off and put them back by the engine's own rule (6.5, 6.6), the same for every truck, with no effect on how it drives, and send and record which are off (a 16-bit mask per truck) where lost wheels are sent and recorded.
+8. Play the engine sounds the file names in place of the stock ones, each on its own (5.4), and end a `Wave File` run at their labels.
+9. Take parts off and put them back by the engine's own rule (6.5, 6.6), the same for every truck, with no effect on how it drives, and send and record which are off (a 16-bit mask per truck) where lost wheels are sent and recorded.
 
 ## 9. Writer guidance
 
@@ -254,7 +315,11 @@ The zone numbers and hinge angles are this truck's: a writer reads the zones off
 - Keep the scrape points as the whole truck's: the hull does not change when parts come off.
 - List `partZones` for small parts and for parts far from any scrape point.
 - To keep the truck in older games, ship a `.TRK` with the same stem, the whole body in one BIN and the header `MTM2.1 truckName` (or `MTM2`), beside the `.TR2`.
-- Keep part names unique in the POD: `MODELS\` is shared by every mounted truck.
+- Keep part names unique in the POD: `MODELS\` is shared by every mounted truck. So is `SOUND\`: give engine sounds names of their own, and never a stock one, or every truck changes.
+- Name all three engine loops, from the same engine. One of them beside two stock loops sounds like two engines.
+- Record the running loop at steady revs, as the engine should sound at 3700 rpm in the game. Make the throttle loop from the engine pulling hard at the same revs, sped up 1.54 times (its pitch raised with it), because the game plays that loop at 0.65 speed. The idle loop is heard exactly as recorded.
+- Match the loudness of the stock recordings (4.4), so the truck is neither lost among the others nor louder than them.
+- Use mono recordings, since the other trucks are heard from where they are, and set each loop's points in its `.KLP` (`1 0 0` loops the whole file) so it repeats without a click.
 
 ## 10. Compatibility
 
@@ -276,12 +341,16 @@ POD tools (KPod, JPod, JSPod, KPodman) show a `.TR2` as a text entry like a `.TR
 - **No hit points or mass in the file.** The parts recreate a fibreglass body: losing one is a sight, not a setback. Had the file given each part a strength or a weight, an author could make a truck's body tougher than another's, or its debris a hazard to the others. Every part is alike to the engine instead, and its debris is light enough to push aside.
 - **No change to the physics.** A truck drives the same with or without its parts, so a `.TR2` truck races as fairly as its `.TRK` twin, and multiplayer stays in step.
 
+- **Names for the engine sounds, and no volumes or rev figures.** Swapping the recordings is all it takes for a truck to sound like another engine, and every engine keeps its own mix. A volume in the file would let one truck drown out the rest.
+- **The sounds in the `.TR2` only.** A TRK with these keys after its `Wave File` would have them read as announcer clips by every older reader.
+
 ## 12. Implementation in the OpenMTM2 projects
 
-- **OpenPhotex**: the manifest dialect `MTM2.2` (`truck/mtm-trk`), the frame and the part blocks with their keys and defaults, and a writer for `.TR2`; `.TR2` listed as a truck manifest. It stays neutral: no damage rules.
+- **OpenPhotex**: the manifest dialect `MTM2.2` (`truck/mtm-trk`), the frame and the part blocks with their keys and defaults, and a writer for `.TR2`; `.TR2` listed as a truck manifest. The engine sound names (5.4) are read and written with them. It stays neutral: no damage rules.
 - **OpenMTM2** (`src/worker/truck-build.js`) and **OpenMetalCrush** (`omc-assets` `truck.rs`): the catalogue lists `.TR2`; the frame is the `body` part and each destructible part a part of its own role, with its levels of detail, offset, pivot, hinge and lamps.
 - **Damage**: the per-zone dent lists for every part (OpenMTM2 `game/crash-damage.js`, OpenMetalCrush `omc-rules` `crash_damage`); the parts' fixed pools beside the wheels' in Combat's core, which Deathmatch and Loose Wheels share (`game/extensions/combat-core.js`, `omc-rules` `extensions::combat`), kept apart from the truck's own, and the classic rule for races with crash damage on.
 - **Loose objects, network and replays**: a part off is thrown as a lost wheel is; the 16-bit mask travels with the lost wheels and is kept in replays. A replay saved to classic MTM2 uses the `.TRK` twin, or is refused without one.
+- **Engine sounds**: each truck's loops and gear changes by the names its manifest gives, the stock ones where it gives none (OpenMTM2 `audio/truck-audio.js`, OpenMetalCrush `omc-audio` `truck`).
 - **JSTruckViewer**: shows the frame and parts, each part's zones and pivot, and a control to knock parts off.
 
 ## 13. Decisions
@@ -295,3 +364,7 @@ Questions the first draft left open, as decided by the OpenMTM2 project (2026-12
 5. **The cockpit** is unchanged. The 3D cockpit models only the inside of the cage, which is the frame's, so it loses nothing with the parts.
 6. **How many.** Sixteen parts a truck.
 7. **Hit points and mass** are not the author's (6.5): parts are a visual change only, every part alike, its debris light.
+
+Decided since (2026-12-23):
+
+8. **Engine sounds** are the three loops and the two gear changes the game already has, by name only (5.4). Other sounds of a truck (horn, tires, crashes) are not in this version.
