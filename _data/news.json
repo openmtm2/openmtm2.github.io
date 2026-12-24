@@ -1,0 +1,34 @@
+[
+  {
+    "id": "total-destruction",
+    "date": "2026-12-23",
+    "title": "Total Destruction, a TR2 truck to try",
+    "summary": "LegendOfWii92's truck, in a frame and twelve parts, is the TR2 format's sample. TR2 trucks can also bring their own engine sounds now.",
+    "text": "[Total Destruction](/downloads/#total-destruction), by LegendOfWii92, is a frame and twelve parts with engine sounds of its own. Look at it in [JSTruckViewer](https://juanputrerasm.github.io/JSTruckViewer/). OpenMTM2 Web and OpenMetalCrush will load its parts from version 0.8.2.\n\nThe [TR2 draft](/proposals/destructible-trucks-tr2) now covers a truck's own engine sounds, and flags that wave.",
+    "image": "/img/total-destruction.jpg"
+  },
+  {
+    "id": "tr2-trucks",
+    "date": "2026-12-20",
+    "title": "TR2: trucks with parts that come off",
+    "summary": "An open format for trucks whose hoods, doors and bumpers hang, bend and fall off, after an experiment by LegendOfWii92.",
+    "text": "A TR2 truck is a frame and up to 16 parts. The parts are for show only, so losing a door never changes how the truck drives. The idea came from an experiment by LegendOfWii92.\n\nThe draft is open to any engine or tool. [Read about TR2](/formats/#tr2).",
+    "image": "/img/tr2-truck.jpg"
+  },
+  {
+    "id": "materials",
+    "date": "2026-12-20",
+    "title": "Version 0.8.1, and PBR materials",
+    "summary": "OpenMTM2 Web and OpenMetalCrush 0.8.1 are out, with an optional pack of materials for OpenMetalCrush's stock trucks and tracks.",
+    "text": "OpenMTM2 Web and OpenMetalCrush 0.8.1 are out. OpenMetalCrush also has an optional download, [MATERIALS.POD](/materials/): painted metal, wood, rubber, rock and mud for the stock trucks and tracks. Every map is generated from scratch, with no game data in it.",
+    "image": "/img/scenery.jpg"
+  },
+  {
+    "id": "free-pack",
+    "date": "2026-12-15",
+    "title": "The free pack is out, with version 0.8",
+    "summary": "Seven community tracks and eight HD trucks. OpenMTM2 Web and OpenMetalCrush now play with no Monster Truck Madness 2 installed.",
+    "text": "OpenMTM2 Web and OpenMetalCrush 0.8.0 play with no game installed. The [free pack](/freepack/) has seven community tracks, eight of Cale's HD trucks with new paint, Fila's 3D cockpit, and open-licensed sounds and music.\n\nIn the browser, open [OpenMTM2 Web](https://juanputrerasm.github.io/OpenMTM2/) and choose **Play now**. On the desktop, get the freepack release of [OpenMetalCrush](/openmetalcrush/).",
+    "image": "/img/freepack.jpg"
+  }
+]

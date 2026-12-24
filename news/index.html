@@ -1,0 +1,13 @@
+---
+layout: default
+title: News
+description: News from the OpenMTM2 Project. Releases, add-ons and formats.
+---
+<h1>News</h1>
+{% for n in site.data.news %}<article class="post" id="{{ n.id }}">
+{% if n.image %}<img src="{{ n.image }}" alt="" loading="lazy">{% endif %}
+<div><h2><a href="#{{ n.id }}">{{ n.title | escape }}</a></h2>
+<p class="muted">{{ n.date | date: "%-d %B %Y" }}</p>
+{{ n.text | default: n.summary | markdownify }}</div>
+</article>
+{% endfor %}

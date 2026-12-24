@@ -1,0 +1,9 @@
+# GitHub Pages builds this site with Jekyll. News, menu and versions: _data (see README.md).
+title: OpenMTM2 Project
+description: Open-source games, tools and file formats for Monster Truck Madness 2.
+url: https://openmtm2.github.io
+markdown: kramdown
+exclude:
+  - README.md
+  - freepack/src
+  - materials/src

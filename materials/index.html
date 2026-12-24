@@ -1,82 +1,35 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenMetalCrush PBR materials: optional material packs for the stock trucks and tracks</title>
-<meta name="description" content="MATERIALS.POD: OpenMetalCrush's optional PBR material packs for the stock Monster Truck Madness 2 trucks and tracks. Clean-room maps generated from math and noise, with no game data in them.">
-<meta name="author" content="Juan Pablo Utreras">
-<meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0d1013">
-<link rel="canonical" href="https://openmtm2.github.io/materials/">
-<link rel="icon" href="../img/icon.png">
-<link rel="apple-touch-icon" href="../img/icon.png">
-<link rel="stylesheet" href="../style.css">
-</head>
-<body>
+---
+layout: default
+title: PBR materials
+description: "MATERIALS.POD: optional PBR material packs for the stock Monster Truck Madness 2 trucks and tracks in OpenMetalCrush."
+image: /img/scenery.jpg
+---
+<h1>PBR materials</h1>
+<h2 id="about">What it is</h2>
+<p>
+  With <b>PBR material layers</b> on (Options, Display, PBR), OpenMetalCrush lays physically based materials over the
+  trucks, track models and terrain: normal relief, roughness, metal, automotive clearcoat and occlusion. Without any
+  pack it works these out from the textures as a track loads. <code>MATERIALS.POD</code> adds 36 hand-made packs for
+  the stock Monster Truck Madness 2 trucks and tracks: painted metal, wood, rubber, rock, mud, grass and more, each
+  made for its truck or track.
+</p>
+<p>
+  The packs are not part of OpenMetalCrush. They are an optional download, mounted through <code>POD.INI</code> as
+  any other archive is. Every map is generated from math and seeded noise. None holds anything from retail Monster
+  Truck Madness 2 or any other commercial game.
+</p>
 
-<header class="top">
-  <div class="wrap">
-    <img src="../img/icon.png" alt="" width="48" height="48">
-    <div>
-      <h1>PBR materials</h1>
-      <p class="tag">Optional material packs for OpenMetalCrush: relief, roughness, metal and clearcoat for the stock trucks and tracks.</p>
-    </div>
-  </div>
-</header>
+<h2 id="use">How to use it</h2>
+<ul class="features">
+  <li><b>Download</b> <a href="MATERIALS.POD" download>MATERIALS.POD</a> into the folder that holds your
+    <code>POD.INI</code>: your Monster Truck Madness 2 folder, or the free pack's.</li>
+  <li><b>Add it to POD.INI:</b> add a line <code>MATERIALS.POD</code> at the end, and add one to the number on the
+    first line.</li>
+  <li><b>Turn on PBR material layers</b> in Options, Display, PBR. The packs apply from the next race.</li>
+</ul>
 
-<nav class="bar">
-  <div class="wrap">
-    <a href="../">OpenMTM2 home</a>
-    <a href="../openmetalcrush/">OpenMetalCrush</a>
-    <a href="../freepack/">Standalone pack</a>
-    <a href="#files">Files</a>
-  </div>
-</nav>
-
-<main class="wrap">
-
-  <h2 id="about">What it is</h2>
-  <p>
-    With <b>PBR material layers</b> on (Options, Display, PBR), OpenMetalCrush lays physically based materials over the
-    trucks, track models and terrain: normal relief, roughness, metal, automotive clearcoat and occlusion. Without any
-    pack it works these out from the textures as a track loads. <code>MATERIALS.POD</code> adds 36 hand-made packs for
-    the stock Monster Truck Madness 2 trucks and tracks: painted metal, wood, rubber, rock, mud, grass and more, each
-    made for its truck or track.
-  </p>
-  <p>
-    The packs are not part of OpenMetalCrush. They are an optional download, mounted through <code>POD.INI</code> as
-    any other archive is. Every map is generated from math and seeded noise. None holds anything from retail Monster
-    Truck Madness 2 or any other commercial game.
-  </p>
-
-  <h2 id="use">How to use it</h2>
-  <ul class="features">
-    <li><b>Download</b> <a href="MATERIALS.POD" download>MATERIALS.POD</a> into the folder that holds your
-      <code>POD.INI</code>: your Monster Truck Madness 2 folder, or the standalone pack's.</li>
-    <li><b>Add it to POD.INI:</b> add a line <code>MATERIALS.POD</code> at the end, and add one to the number on the
-      first line.</li>
-    <li><b>Turn on PBR material layers</b> in Options, Display, PBR. The packs apply from the next race.</li>
-  </ul>
-
-  <h2 id="files">Files</h2>
-  <table class="specs">
-    <tr><th>File</th><th>Size</th><th>Holds</th></tr>
-    <tr><td><a href="MATERIALS.POD" download>MATERIALS.POD</a></td><td>39.5 MB</td><td>36 packs, 593 files: each pack's <code>pack.json</code> and its maps. SHA-1 <code>9b5ac7c2d495ece3337f89a094b18c94d20e9dcb</code></td></tr>
-    <tr><td><a href="https://github.com/openmtm2/openmtm2.github.io/tree/main/materials/src">Sources</a></td><td>42 MB</td><td>Each pack's generator script, <code>pbrgen.py</code>, and <code>pack-materials.mjs</code>, which builds the POD</td></tr>
-  </table>
-
-</main>
-
-<footer>
-  <div class="wrap">
-    <p>
-      The PBR material packs contain no Microsoft or Terminal Reality game data. <i>Monster Truck Madness</i> is a trademark of
-      its owners; this project is not affiliated with them.
-    </p>
-    <p>2026 Kmaster - <a href="https://github.com/juanputrerasm">github.com/juanputrerasm</a></p>
-  </div>
-</footer>
-
-</body>
-</html>
+<h2 id="files">Files</h2>
+<div class="scroll"><table class="specs">
+  <tr><th>File</th><th>Size</th><th>Holds</th></tr>
+  <tr><td><a href="MATERIALS.POD" download>MATERIALS.POD</a></td><td>39.5 MB</td><td>36 packs, 593 files: each pack's <code>pack.json</code> and its maps. SHA-1 <code>9b5ac7c2d495ece3337f89a094b18c94d20e9dcb</code></td></tr>
+</table></div>

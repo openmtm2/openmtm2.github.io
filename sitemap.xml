@@ -1,19 +1,7 @@
+---
+layout: null
+---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://openmtm2.github.io/</loc>
-    <lastmod>2026-12-04</lastmod>
-  </url>
-  <url>
-    <loc>https://openmtm2.github.io/openmetalcrush/</loc>
-    <lastmod>2026-12-15</lastmod>
-  </url>
-  <url>
-    <loc>https://openmtm2.github.io/freepack/</loc>
-    <lastmod>2026-12-15</lastmod>
-  </url>
-  <url>
-    <loc>https://openmtm2.github.io/materials/</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-</urlset>
+{% assign paths = "/,/openmtm2-web/,/openmetalcrush/,/freepack/,/downloads/,/materials/,/tools/,/formats/,/proposals/track-format-v6.html,/proposals/destructible-trucks-tr2.html,/news/,/community/" | split: "," %}{% for p in paths %}  <url><loc>{{ site.url }}{{ p }}</loc></url>
+{% endfor %}</urlset>

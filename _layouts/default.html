@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% assign desc = page.description | default: site.description %}{% assign img = page.image | default: "/img/race.jpg" %}{% capture title %}{% if page.url == "/" %}{{ site.title }}: {{ page.title }}{% else %}{{ page.title }} | {{ site.title }}{% endif %}{% endcapture %}
+<title>{{ title | strip_html }}</title>
+<meta name="description" content="{{ desc | escape }}">
+<meta name="author" content="Juan Pablo Utreras">
+<meta name="theme-color" content="#12306b">
+{% unless page.url == "/404.html" %}<link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">{% endunless %}
+<link rel="icon" href="/img/icon.png">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:title" content="{{ page.title | strip_html | escape }}">
+<meta property="og:description" content="{{ desc | escape }}">
+<meta property="og:url" content="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+<meta property="og:image" content="{{ img | absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+{% if page.url == "/" %}<img class="banner" src="/img/race.jpg" alt="An eight-truck race in OpenMTM2 Web" width="1280" height="623">{% endif %}
+<div class="brand">
+<a class="logo" href="/"><img src="/img/icon.png" alt="" width="64" height="64"><span>{% if page.url == "/" %}<h1>{{ site.title }}</h1>{% else %}<b>{{ site.title }}</b>{% endif %}<small>Open-source games, tools and formats for Monster Truck Madness 2</small></span></a>
+<a class="button play" href="https://juanputrerasm.github.io/OpenMTM2/">Play in your browser</a>
+<a class="button" href="/openmetalcrush/">Download</a>
+</div>
+</header>
+<div class="cols">
+<nav class="menu" aria-label="Everything on the site">
+<details open><summary>Menu</summary>
+{% for g in site.data.menu %}<div class="group"><p>{{ g.title }}</p>
+{% for l in g.links %}<a href="{{ l.url }}"{% if l.url == page.url %} aria-current="page"{% endif %}>{{ l.name }}</a>
+{% endfor %}</div>
+{% endfor %}</details>
+<script>if (matchMedia("(max-width: 799px)").matches) document.querySelector(".menu details").open = false;</script>
+</nav>
+{% if page.path contains ".md" %}{% assign doc = " doc" %}{% endif %}<main id="content"{% unless page.home %} class="page{{ doc }}"{% endunless %}>
+{{ content }}
+</main>
+</div>
+<footer>
+<p>The OpenMTM2 Project is open source under the Apache 2.0 license. It contains no Microsoft or Terminal Reality game data. <i>Monster Truck Madness</i> is a trademark of its owners; this project is not affiliated with them.</p>
+<p>2026 Kmaster - <a href="https://github.com/juanputrerasm">github.com/juanputrerasm</a></p>
+</footer>
+</body>
+</html>

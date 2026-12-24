@@ -1,0 +1,103 @@
+---
+layout: default
+title: OpenMTM2 Web
+description: "Play Monster Truck Madness 2 in your web browser. Free, open source and written from scratch, with single player, online rooms, party modes, and tracks and vehicles from MTM1, CART Precision Racing and 4x4 Evolution."
+---
+<h1>OpenMTM2 Web</h1>
+<p class="hero"><img src="/img/race.jpg" alt="An eight-truck race in OpenMTM2 Web with the enhanced renderer" width="1280" height="623"></p>
+
+<div class="play-row">
+  <a class="button play" href="https://juanputrerasm.github.io/OpenMTM2/">Play OpenMTM2 Web</a>
+  <span class="muted">Free. Runs in Chrome, Edge, Firefox and Safari, on desktop and phone. Nothing to install.
+  Prefer a download? Try <a href="/openmetalcrush/">OpenMetalCrush</a>, the desktop version for Windows, Mac and Linux.</span>
+</div>
+
+<h2 id="about">About</h2>
+<p>
+  <b>OpenMTM2 Web</b> is an open-source implementation of <i>Monster Truck Madness 2</i>
+  for the web. It reads the game data from your own MTM2 installation and plays it in 
+  a modern browser, with the original tracks, trucks, rules and HUD.
+</p>
+<p>
+  You don't need the CD: OpenMTM2 Web also plays on the <a href="/freepack/">free pack</a>, or on Microsoft's free MTM2 trial. It also
+  accepts data from <b>Beta 10</b>, retail <b>2.00.41</b>, the patched <b>2.00.42</b> and the
+  community patches up to <b>Community Patch 4</b>. Your files stay on your computer; nothing is
+  uploaded.
+</p>
+<p>
+  It goes further than MTM2, too. Add the PODs from <b>Monster Truck Madness 1</b>,
+  <b>CART Precision Racing</b> or <b>4x4 Evolution 1 and 2</b> and you can race their trucks and
+  cars on any track, each vehicle on its own game's physics.
+</p>
+
+<h2 id="features">Features</h2>
+<ul class="features">
+  <li><b>Single player:</b> Circuit, Rally, Summit Rumble, drag racing and tournaments, with up to eight trucks, driver profiles and a Hall of Fame.</li>
+  <li><b>Multiplayer:</b> online rooms for up to 16 players, and classic TCP/IP play against the original game.</li>
+  <li><b>Party modes:</b> Hockey, Soccer, Tag, Cops &amp; Robbers, Race &amp; Rumble, Combat, Deathmatch, Time Attack, and Freestyle shows judged out of 10.</li>
+  <li><b>Classic or enhanced graphics:</b> the original look, or weather, water, shadows and modern scenery, with presets from Off to Max.</li>
+  <li><b>Your choice of physics:</b> OpenMTM2, classic MTM2 or Community Patch 4.</li>
+  <li><b>Replays:</b> instant replays that read and write the game's own <code>.rpl</code> files.</li>
+  <li><b>Gamepad and phone:</b> play with a controller from start to finish, or install it on your phone's Home Screen.</li>
+  <li><b>Extras:</b> rumble support, rebindable keys and gamepad buttons, free roam, an in-game console and WebXR for VR headsets.</li>
+</ul>
+
+<h2 id="new">What's new in 0.8</h2>
+<p class="muted">Version 0.8.1, December 2026. The full list is in the <a href="https://github.com/juanputrerasm/OpenMTM2/blob/main/docs/CHANGELOG.md">changelog</a>.</p>
+<ul class="features">
+  <li><b>Play with no game installed:</b> the <a href="/freepack/">free pack</a>, seven community tracks and eight trucks with every stock file replaced, plus open-licensed sounds, music and art. Choose Play now in setup.</li>
+  <li><b>Community Patch 4 beta 0.55:</b> its race rules, each its own switch, and the POD manager's mtm2.com tab.</li>
+  <li><b>Reworked menus:</b> POD Manager, Options and full screen in every screen's corner, a new Driver Check-in garage, track type filters and 4x4 Evolution track pictures, and Russo One as the in-game font.</li>
+  <li><b>4x4 Evolution:</b> its Hood view, an MTM2 truck keeping OpenMTM2 physics on Evolution tracks under Auto (by vehicle), and a setting for how far forest trees stay 3D.</li>
+  <li><b>Cockpit and HUD:</b> look around the cockpit with the mouse, a rear-view mirror key, gauges lit with the headlights, steadier timing figures.</li>
+  <li><b>Track ambience:</b> track format version 6 tracks can carry their own ambient sounds.</li>
+</ul>
+
+<h2 id="new07">What's new in 0.7</h2>
+<p class="muted">Version 0.7.5, December 2026.</p>
+<ul class="features">
+  <li><b>Community Patch 4 tracks:</b> lakes, waterfalls, vegetation, fog volumes, track lights, normal-mapped water and terrain, and CP4's 3D cockpit, with no CP4 track or object limits.</li>
+  <li><b>Three physics models:</b> OpenMTM2's own (the default), classic MTM2, and CommPatch4 physics read from its executable. Camera systems are chosen separately.</li>
+  <li><b>Deathmatch and Time Attack</b> join the party modes, plus a Wheels damage option.</li>
+  <li><b>Computer trucks on converted tracks:</b> they drive mesh roads, climb steep ramps and finish courses converted from other games.</li>
+  <li><b>Track format version 6:</b> an open, documented extension of the MTM2 track format, with up to 16,384 placed objects, a track's own sky and light, and larger painted masks.</li>
+  <li><b>Faster:</b> fewer draws per frame, hidden scenery skipped, city tracks without slowdowns, smoother frames at 60 Hz, and a graphics memory leak fixed.</li>
+  <li><b>Online:</b> instant replay in network races, room owners' rules, and experimental cross-play with Community Patch 4 relay rooms.</li>
+  <li><b>Controls and HUD:</b> any race action on any gamepad button, steering models, a modern course map, and MTM2's own loading bar.</li>
+</ul>
+
+<h2 id="screens">Screenshots</h2>
+<div class="gallery">
+  <figure><a href="/img/freestyle.jpg"><img src="/img/freestyle.jpg" alt="Freestyle mode" loading="lazy"></a><figcaption>New Freestyle mode, judged out of 10</figcaption></figure>
+  <figure><a href="/img/hockey.jpg"><img src="/img/hockey.jpg" alt="Hockey on ice" loading="lazy"></a><figcaption>Party modes: Hockey on the ice rink</figcaption></figure>
+  <figure><a href="/img/farm.jpg"><img src="/img/farm.jpg" alt="Online race on a farm road 29" loading="lazy"></a><figcaption>Combat mode for extra damage</figcaption></figure>
+  <figure><a href="/img/multiplayer.jpg"><img src="/img/multiplayer.jpg" alt="Two browser windows in the same race" loading="lazy"></a><figcaption>Online racing</figcaption></figure>
+  <figure><a href="/img/classic.jpg"><img src="/img/classic.jpg" alt="Drag race with the classic renderer" loading="lazy"></a><figcaption>The classic MTM1 look</figcaption></figure>
+  <figure><a href="/img/evo2.jpg"><img src="/img/evo2.jpg" alt="A 4x4 Evolution 2 track" loading="lazy"></a><figcaption>4x4 Evolution 2 track support</figcaption></figure>
+  <figure><a href="/img/scenery.jpg"><img src="/img/scenery.jpg" alt="Enhanced scenery from above" loading="lazy"></a><figcaption>Enhanced graphics</figcaption></figure>
+  <figure><a href="/img/canyon.jpg"><img src="/img/canyon.jpg" alt="The Heights track seen from above" loading="lazy"></a><figcaption>Free camera over The Heights</figcaption></figure>
+</div>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["VideoGame", "SoftwareApplication"],
+      "name": "OpenMTM2 Web",
+      "description": "A free, open-source, clean-room implementation of Monster Truck Madness 2 that runs in the web browser.",
+      "url": "https://juanputrerasm.github.io/OpenMTM2/",
+      "image": "https://openmtm2.github.io/img/race.jpg",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Web browser",
+      "genre": "Racing",
+      "playMode": ["SinglePlayer", "MultiPlayer"],
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "codeRepository": "https://github.com/juanputrerasm/OpenMTM2",
+      "author": { "@type": "Person", "name": "Juan Pablo Utreras", "url": "https://github.com/juanputrerasm" },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    }
+  ]
+}
+</script>

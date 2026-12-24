@@ -1,0 +1,55 @@
+---
+layout: default
+title: Open formats
+description: "Open file formats for Monster Truck Madness 2: track format version 6 (.SI3 and .TXV) for larger, taller tracks, and .TR2 for trucks with parts that come off."
+image: /img/omc-liberty.jpg
+---
+<h1>Open formats</h1>
+<p>New file formats for tracks and trucks, written so that any engine or tool can support them, without asking and without a fee. Older games never list these files, so nothing breaks. Both are drafts: corrections are welcome on the <a href="https://forum.mtm2.com/">MTM2.com forum</a>.</p>
+
+<h2 id="v6">Tracks: SI3 and TXV version 6</h2>
+<p class="hero"><img src="/img/omc-liberty.jpg" alt="A converted city seen from above in OpenMetalCrush" width="1600" height="896"></p>
+<p>A version 6 track has a <code>.SI3</code> situation file in place of the <code>.SI2</code>, and a few new keys in its <code>.TXV</code>. It can be much larger and taller than a Monster Truck Madness 2 track.</p>
+<div class="scroll"><table>
+<thead><tr><th scope="col">A track can have</th><th scope="col">Today</th><th scope="col">Version 6</th></tr></thead>
+<tbody><tr><th scope="row">World, each side</th><td>8,192 ft</td><td><b>16,384 ft</b></td></tr>
+<tr><th scope="row">Height, lowest to highest</th><td>About 512 ft</td><td><b>8,192 ft</b></td></tr>
+<tr><th scope="row">Placed objects</th><td>4,096</td><td><b>16,384</b></td></tr></tbody></table></div>
+<p>The new keys, for a city track:</p>
+<pre><code>formatVersion=6
+worldCells=512
+terrainHeightMap=DATA\CHI1_H.PNG
+terrainHeightStep=128
+terrainHeightBase=0
+terrainGrid=fine</code></pre>
+<div class="play-row"><a class="button" href="/proposals/track-format-v6">Read the specification</a> <a class="button play" href="https://juanputrerasm.github.io/JSTraxx/">Make one in JSTraxx</a></div>
+<ul class="features">
+<li><b>Play it:</b> OpenMTM2 Web, OpenMetalCrush.</li>
+<li><b>Make it:</b> JSTraxx.</li>
+<li><b>View it:</b> JSTrackViewer, JSPod.</li>
+<li><b>Read and write it in code:</b> OpenPhotex.</li>
+<li><b>Not yet:</b> Traxx. <a href="/proposals/traxx-v6-support">What Traxx would have to change</a>.</li>
+</ul>
+
+<h2 id="tr2">Trucks: TR2</h2>
+<p class="hero"><img src="/img/tr2-truck.jpg" alt="Total Destruction in JSTruckViewer, its hood up and its tailgate down" width="760" height="475"></p>
+<p>A <code>.TR2</code> truck is a frame and up to 16 parts that hang, bend and come off in a crash. Parts are for show only: a truck that loses its hood drives exactly as before. A truck can also bring its own engine sounds. The idea came from an experiment by LegendOfWii92.</p>
+<p>A part takes a few lines:</p>
+<pre><code>truckPartModelBaseName
+bfhood
+partPivot
+0.000000,2.600000,3.200000
+partHinge
+1.000000,0.000000,0.000000,-1.100000
+partZones
+3,4</code></pre>
+<div class="play-row"><a class="button" href="/proposals/destructible-trucks-tr2">Read the specification</a> <a class="button play" href="/proposals/examples/TDESTR21.POD" download>Get the sample truck, 2.1 MB</a></div>
+<ul class="features">
+<li><b>Play it:</b> OpenMTM2 Web and OpenMetalCrush, from version 0.8.2 (not released yet).</li>
+<li><b>View it:</b> JSTruckViewer.</li>
+<li><b>Read and write it in code:</b> OpenPhotex.</li>
+<li><b>Start from an example:</b> <a href="/proposals/examples/BIGFOOT.TR2" download>BIGFOOT.TR2</a>, the stock Bigfoot in six parts (the manifest only).</li>
+</ul>
+
+<h2 id="classic">The original formats</h2>
+<p><a href="https://github.com/juanputrerasm/OpenPhotex">OpenPhotex</a> documents and reads the games' own files: PODs, textures, models, tracks and trucks.</p>

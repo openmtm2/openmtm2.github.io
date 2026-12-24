@@ -1,0 +1,28 @@
+---
+layout: default
+title: Tools
+description: Free, open-source tools for Monster Truck Madness 2 and other Terminal Reality games. Edit tracks, view tracks and trucks, open POD files, paint textures and convert from 4x4 Evolution.
+image: /img/jstraxx.jpg
+---
+<h1>Tools</h1>
+<p>The browser tools need nothing installed. They work on your own computer, and your files are never uploaded.</p>
+{% for t in site.data.tools %}<article class="item">
+<a href="https://juanputrerasm.github.io/{{ t.name }}/"><img src="/img/{{ t.img }}" alt="{{ t.name }}" loading="lazy"></a>
+<div><h2>{{ t.name }}</h2><p class="muted">{{ t.for }}{% if t.version %}, version {{ t.version }}{% endif %}</p><p>{{ t.text }}</p>
+<p><a href="https://juanputrerasm.github.io/{{ t.name }}/"><b>Open {{ t.name }}</b></a>, <a href="https://github.com/juanputrerasm/{{ t.name }}">source</a></p></div>
+</article>
+{% endfor %}
+<h2 id="desktop">Desktop tools</h2>
+<ul class="plain">
+<li><a href="https://github.com/juanputrerasm/JPod">JPod</a>: open, browse, preview, extract and build POD archives for every Terminal Reality game. Java 17, for Windows, macOS and Linux.</li>
+<li><a href="https://github.com/juanputrerasm/KPod">KPod</a>: the Windows version of JPod. .NET Framework 4.8.</li>
+<li><a href="https://github.com/juanputrerasm/JPodman">JPodman</a>: manage the <code>pod.ini</code> mount list. It shows which tracks and trucks each POD holds and warns about clashing files. Java 17.</li>
+<li><a href="https://github.com/juanputrerasm/KPodman">KPodman</a>: the Windows version of JPodman. .NET Framework 4.8.</li>
+</ul>
+<h2 id="developers">For developers</h2>
+<ul class="plain">
+<li><a href="https://github.com/juanputrerasm/OpenPhotex">OpenPhotex</a>: reads and writes the file formats of Terminal Reality games, from PODs to tracks, models and textures. TypeScript for browsers and Node.js, with a command-line tool and a Rust port.</li>
+<li><a href="https://github.com/juanputrerasm/OpenMTM2-Server">OpenMTM2 Server</a>: the online room server, and the helper that lets OpenMTM2 Web join classic TCP/IP games.</li>
+<li><a href="/formats/">Open formats</a>: version 6 tracks and TR2 trucks.</li>
+</ul>
+<p>Questions and ideas about any of these: the <a href="https://forum.mtm2.com/">MTM2.com forum</a>.</p>

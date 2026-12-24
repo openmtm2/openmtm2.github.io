@@ -1,0 +1,7 @@
+# The browser tools: the Tools page, and "Current versions" on the home page. Update a version when it is released.
+- { name: JSTraxx, version: "1.0.3", img: jstraxx.jpg, for: Build tracks, text: "Traxx, the classic MTM2 track editor, in the browser. Build terrain, place objects, textures and courses, and save tracks the game can load. It also makes version 6 tracks." }
+- { name: JSTrackViewer, version: "1.3.2", img: jstrackviewer.jpg, for: Look around tracks, text: "A 3D track viewer for MTM1, MTM2, CART Precision Racing, 4x4 Evolution, Terminal Velocity, Fury3, Hellbender and Fly!. Fly around a level or test-drive it." }
+- { name: JSTruckViewer, version: "1.5.10", img: jstruckviewer.jpg, for: Inspect trucks, text: "A 3D viewer for MTM1 and MTM2 trucks, CART cars and 4x4 Evolution vehicles, fully assembled with wheels, suspension and lights." }
+- { name: JSPod, version: "2.1.3", img: jspod.jpg, for: Edit POD files, text: "An editor for Terminal Reality POD archives. Create, edit and save POD1 and POD2 files, and preview the models, textures and sounds inside." }
+- { name: JSPaintShop, img: jspaintshop.jpg, for: Paint textures, text: "An image editor modelled on Paint Shop Pro 6, the tool many MTM2 modders used to paint truck and track textures." }
+- { name: JSMTM2Converter, version: "0.8.3", img: jsmtm2converter.jpg, for: Convert from 4x4 Evolution, text: "Turns 4x4 Evolution 1 and 2 tracks and trucks into PODs that OpenMTM2 Web, OpenMetalCrush or MTM2 with Community Patch 3 can use." }

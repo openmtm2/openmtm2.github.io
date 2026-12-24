@@ -1,0 +1,30 @@
+# The side menu, on every page. A url that starts with / is a page of this site.
+- title: Play
+  links:
+    - { name: OpenMTM2 Web, url: /openmtm2-web/ }
+    - { name: OpenMetalCrush, url: /openmetalcrush/ }
+    - { name: Free pack, url: /freepack/ }
+- title: Tools
+  links:
+    - { name: All tools, url: /tools/ }
+    - { name: JSTraxx, url: "https://juanputrerasm.github.io/JSTraxx/" }
+    - { name: JSTrackViewer, url: "https://juanputrerasm.github.io/JSTrackViewer/" }
+    - { name: JSTruckViewer, url: "https://juanputrerasm.github.io/JSTruckViewer/" }
+    - { name: JSPod, url: "https://juanputrerasm.github.io/JSPod/" }
+    - { name: JSPaintShop, url: "https://juanputrerasm.github.io/JSPaintShop/" }
+    - { name: JSMTM2Converter, url: "https://juanputrerasm.github.io/JSMTM2Converter/" }
+- title: Downloads
+  links:
+    - { name: All downloads, url: /downloads/ }
+    - { name: 3D cockpit, url: "/downloads/#cockpit" }
+    - { name: Free pack HD trucks, url: "/downloads/#trucks" }
+    - { name: HD backdrops, url: "/downloads/#backdrops" }
+    - { name: PBR materials, url: /materials/ }
+- title: Formats
+  links:
+    - { name: "Tracks: SI3 and TXV v6", url: "/formats/#v6" }
+    - { name: "Trucks: TR2", url: "/formats/#tr2" }
+- title: Community
+  links:
+    - { name: News, url: /news/ }
+    - { name: "Tracks, trucks and forum", url: /community/ }
