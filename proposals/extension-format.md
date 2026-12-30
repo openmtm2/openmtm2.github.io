@@ -4,7 +4,7 @@ Status: draft open specification, 2026-12-30
 Applies to: OpenMTM2 Web and OpenMetalCrush, and any engine or tool that wants to read or write them
 Maintained by: the OpenMTM2 project
 
-**No released game loads extensions yet.** The format is published early so that authors can comment on it. Each part of the API below says whether it has been tried. Three examples have been run and measured (section 9).
+**OpenMTM2 Web and OpenMetalCrush load extensions from version 0.9.0.** They run mutators in single races; modes and online rooms are still to come. The format is a draft, so that authors can comment on it. Each part of the API below says whether it has been tried. Three examples have been run and measured (section 9).
 
 New to extensions? Start with the [tutorial](/extensions/making-extensions.html).
 
@@ -431,7 +431,7 @@ This is [OpenMetalCrush pull request 45](https://github.com/juanputrerasm/OpenMe
 - [MTMDRIVE.POD](/proposals/examples/MTMDRIVE.POD), 5 KB
 - [EXT.JSON](/proposals/examples/MTMDRIVE/EXT.JSON) and [MAIN.JS](/proposals/examples/MTMDRIVE/MAIN.JS), as they are in the POD
 
-It has no `games` yet, since no released game can load it.
+It names no `games`, so the Extension Manager lets the player try it in any version.
 
 ### 9.1 How it is made
 

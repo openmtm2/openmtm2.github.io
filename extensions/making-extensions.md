@@ -4,7 +4,7 @@ In this tutorial you build **Turbo Boost**: hold a key for more power until the 
 
 You need:
 
-- OpenMTM2 Web or OpenMetalCrush, version 0.9.0 or later. It is not released yet.
+- OpenMTM2 Web or OpenMetalCrush, version 0.9.0 or later.
 - A text editor.
 - [JSPod](https://juanputrerasm.github.io/JSPod/), in your browser, or [KPod](https://github.com/juanputrerasm/KPod) on Windows, to make the POD.
 - A little JavaScript helps. The steps explain what each part does.
