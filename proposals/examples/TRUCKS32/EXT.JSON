@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "api": 1,
+  "id": "trucks-32",
+  "name": "32 Trucks",
+  "version": "1.0.0",
+  "author": "OpenMTM2 Project",
+  "description": "Races of up to 32 trucks. A track has places for eight; the others line up behind them along the road.",
+  "kind": "mutator",
+  "maxTrucks": 32,
+  "settings": [
+    { "key": "gap", "label": "Gap between rows of eight", "type": "number", "min": 25, "max": 80, "step": 5, "default": 35, "suffix": "feet" }
+  ]
+}

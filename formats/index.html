@@ -1,11 +1,11 @@
 ---
 layout: default
 title: Open formats
-description: "Open file formats for Monster Truck Madness 2: track format version 6 (.SI3 and .TXV) for larger, taller tracks, and .TR2 for trucks with parts that come off."
+description: "Open file formats for Monster Truck Madness 2: track format version 6 (.SI3 and .TXV) for larger, taller tracks, .TR2 for trucks with parts that come off, and extensions that add racing modes and mutators."
 image: /img/omc-liberty.jpg
 ---
 <h1>Open formats</h1>
-<p>New file formats for tracks and trucks, written so that any engine or tool can support them, without asking and without a fee. Older games never list these files, so nothing breaks. Both are drafts: corrections are welcome on the <a href="https://forum.mtm2.com/">MTM2.com forum</a>.</p>
+<p>New file formats for tracks, trucks and extensions, written so that any engine or tool can support them, without asking and without a fee. Older games never list these files, so nothing breaks. All three are drafts: corrections are welcome on the <a href="https://forum.mtm2.com/">MTM2.com forum</a>.</p>
 
 <h2 id="v6">Tracks: SI3 and TXV version 6</h2>
 <p class="hero"><img src="/img/omc-liberty.jpg" alt="A converted city seen from above in OpenMetalCrush" width="1600" height="896"></p>
@@ -49,6 +49,21 @@ partZones
 <li><b>View it:</b> JSTruckViewer.</li>
 <li><b>Read and write it in code:</b> OpenPhotex.</li>
 <li><b>Start from an example:</b> <a href="/proposals/examples/BIGFOOT.TR2" download>BIGFOOT.TR2</a>, the stock Bigfoot in six parts (the manifest only).</li>
+</ul>
+
+<h2 id="extensions">Extensions: racing modes and mutators</h2>
+<p>An extension is a POD that adds a racing mode, or changes how any race plays, without a new version of the game. It holds a short description and a JavaScript file. The same POD is meant for OpenMTM2 Web and OpenMetalCrush, and its code cannot reach your files or the network.</p>
+<p>Rear wheel drive takes a few lines:</p>
+<pre><code>export default {
+  beforeDrive(wheel) {
+    if (wheel.front) wheel.torqueScale = 0;
+  },
+};</code></pre>
+<div class="play-row"><a class="button" href="/proposals/extension-format">Read the specification</a> <a class="button play" href="/extensions/making-extensions.html">Make your own</a></div>
+<ul class="features">
+<li><b>Play it:</b> <a href="/extensions/">32 Trucks and Simulation Drivetrain</a>, in OpenMTM2 Web and OpenMetalCrush from version 0.9.0, which is not released yet.</li>
+<li><b>Make it:</b> any text editor, and JSPod or KPod to pack it.</li>
+<li><b>Start from an example:</b> <a href="/proposals/examples/MTMDRIVE.POD" download>MTMDRIVE.POD</a>, a handbrake and wheelspin by Dmitri (och-dx).</li>
 </ul>
 
 <h2 id="classic">The original formats</h2>

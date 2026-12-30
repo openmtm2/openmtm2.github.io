@@ -3,5 +3,5 @@ layout: null
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{% assign paths = "/,/openmtm2-web/,/openmetalcrush/,/freepack/,/downloads/,/materials/,/tools/,/formats/,/proposals/track-format-v6.html,/proposals/destructible-trucks-tr2.html,/news/,/community/" | split: "," %}{% for p in paths %}  <url><loc>{{ site.url }}{{ p }}</loc></url>
+{% assign paths = "/,/openmtm2-web/,/openmetalcrush/,/freepack/,/downloads/,/materials/,/tools/,/extensions/,/extensions/making-extensions.html,/formats/,/proposals/track-format-v6.html,/proposals/destructible-trucks-tr2.html,/proposals/extension-format.html,/news/,/community/" | split: "," %}{% for p in paths %}  <url><loc>{{ site.url }}{{ p }}</loc></url>
 {% endfor %}</urlset>

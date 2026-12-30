@@ -1,0 +1,46 @@
+---
+layout: default
+title: Extensions
+description: "Extensions for OpenMTM2 Web and OpenMetalCrush: races of up to 32 trucks, and a simulated drivetrain for your truck. How to add them, and how to make your own."
+image: /img/ext-drivetrain.jpg
+---
+<h1>Extensions</h1>
+<p>An extension is a small POD that changes how the game plays. The same file works in OpenMTM2 Web and OpenMetalCrush. You can switch it off, change its settings or remove it at any time.</p>
+<p><b>They need version 0.9.0</b>, which is not released yet.</p>
+
+<article class="item" id="trucks-32"><img src="/img/race.jpg" alt="A field of monster trucks racing" width="1280" height="623">
+<div><h2>32 Trucks</h2><p class="muted">By the OpenMTM2 Project. Version 1.0.0</p>
+<p>Races of up to 32 trucks instead of eight: 31 opponents and you, or 32 when you watch in Spectator mode. The extra trucks line up behind the starting grid, along the road.</p>
+<a class="button" href="/proposals/examples/TRUCKS32.POD" download>Download TRUCKS32.POD, 4 KB</a></div></article>
+<ul class="features">
+<li><b>Pick the trucks</b> in Computer Opponents on the Races screen, or press <b>Fill</b> there.</li>
+<li><b>One setting:</b> the gap between each group of eight, 25 to 80 feet.</li>
+<li><b>Where it works:</b> any single race with a starting grid, on every track. Not on drag strips or in Parallel races.</li>
+<li><b>It asks more of your computer:</b> every truck is driven and drawn. If the race slows down, pick fewer.</li>
+</ul>
+
+<article class="item" id="simulation-drivetrain"><img src="/img/ext-drivetrain.jpg" alt="The wheel torque readout during a race in OpenMetalCrush" width="1280" height="800" loading="lazy">
+<div><h2>Simulation Drivetrain</h2><p class="muted">By Dmitri (och-dx). Version 1.0.0</p>
+<p>Gives your truck the drive of a real 12,000 lb monster truck: engine, torque converter, gearbox, three differentials and brakes. Wheels spin, grip and lock by the forces on them.</p>
+<a class="button" href="/proposals/examples/SIMDRIVE.POD" download>Download SIMDRIVE.POD, 1.4 MB</a></div></article>
+<ul class="features">
+<li><b>Tune it, for each truck if you like:</b> differentials, engine power, converter stall speed, final drive, brake balance and shock damping.</li>
+<li><b>Cheats:</b> a diesel engine, a supercharger, a five-speed gearbox, and nitrous while you hold the Extension Action key (E).</li>
+<li><b>4x4 Evolution trucks</b> under their own physics use the engine, gears, transfer case and differentials in their files.</li>
+<li><b>Crashes by weight:</b> a heavy truck pushes a light one aside.</li>
+<li><b>Wheel torque readout:</b> the torque and speed of each wheel. The Timing display key (O) hides it.</li>
+<li><b>Sound and smoke:</b> the diesel, supercharger and nitrous have their own sounds. Exhaust smoke and flames need Rich particles.</li>
+<li><b>Where it works:</b> your own truck, under every physics model but CART Precision Racing's. It does not run beside MTM Drivetrain.</li>
+</ul>
+
+<h2 id="install">How to add an extension</h2>
+<ol class="steps">
+<li>Open <b>Options</b>, then <b>Extensions</b>, and choose <b>Import...</b></li>
+<li>Pick the POD. The extension is on at once.</li>
+<li>Choose it in the list to change its settings, or to disable or remove it.</li>
+</ol>
+<p>For now extensions run in single races only. They are off in online rooms, tournaments and drag weekends, and a race with one is not entered in the Hall of Fame. An extension's code cannot reach your files or the network.</p>
+
+<h2 id="make">Make your own</h2>
+<p>You need a text editor and a tool that makes PODs. The tutorial builds a turbo boost step by step, with settings, a gauge on the screen and flames.</p>
+<div class="play-row"><a class="button play" href="/extensions/making-extensions.html">Start the tutorial</a> <a class="button" href="/proposals/extension-format">Read the specification</a></div>

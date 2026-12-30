@@ -20,10 +20,15 @@
     - { name: Free pack HD trucks, url: "/downloads/#trucks" }
     - { name: HD backdrops, url: "/downloads/#backdrops" }
     - { name: PBR materials, url: /materials/ }
+- title: Extensions
+  links:
+    - { name: All extensions, url: /extensions/ }
+    - { name: Make your own, url: /extensions/making-extensions.html }
 - title: Formats
   links:
     - { name: "Tracks: SI3 and TXV v6", url: "/formats/#v6" }
     - { name: "Trucks: TR2", url: "/formats/#tr2" }
+    - { name: Extensions, url: "/formats/#extensions" }
 - title: Community
   links:
     - { name: News, url: /news/ }

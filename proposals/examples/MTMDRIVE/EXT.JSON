@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "api": 1,
+  "id": "mtm-drivetrain",
+  "name": "MTM Drivetrain",
+  "version": "1.0.0",
+  "author": "Dmitri (och-dx)",
+  "description": "A handbrake for controlled slides, and wheels that spin on hard launches and on forward to reverse changes. For your own truck, under Monster Truck Madness physics.",
+  "kind": "mutator",
+  "affects": "player",
+  "physics": ["mtm1", "mtm2", "omtm2", "cp4"],
+  "settings": [
+    { "key": "handbrake", "label": "Handbrake", "type": "boolean", "default": true },
+    { "key": "enhancements", "label": "Drivetrain enhancements", "type": "boolean", "default": true },
+    { "key": "launchTorque", "label": "Launch torque assist", "type": "boolean", "default": true, "enabledBy": "enhancements" },
+    { "key": "launchSpin", "label": "Launch wheelspin", "type": "boolean", "default": true, "enabledBy": "enhancements" },
+    { "key": "reverseTraction", "label": "Reverse traction assist", "type": "boolean", "default": true, "enabledBy": "enhancements" },
+    { "key": "directionalSpin", "label": "Directional wheelspin", "type": "boolean", "default": true, "enabledBy": "enhancements" },
+    { "key": "continuousSpin", "label": "Continuous reversal wheelspin", "type": "boolean", "default": true, "enabledBy": "directionalSpin" },
+    { "key": "spinMomentum", "label": "Reversal wheelspin momentum", "type": "boolean", "default": true, "enabledBy": "continuousSpin" },
+    { "key": "sustainedSpin", "label": "Sustained reversal wheelspin", "type": "boolean", "default": true, "enabledBy": "continuousSpin" }
+  ]
+}

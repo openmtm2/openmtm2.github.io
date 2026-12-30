@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "api": 1,
+  "id": "turbo-boost",
+  "name": "Turbo Boost",
+  "version": "1.0.0",
+  "author": "OpenMTM2 Project",
+  "description": "Hold the Extension Action key for more power, until the tank is empty. It fills up again while you let go.",
+  "kind": "mutator",
+  "affects": "player",
+  "physics": ["mtm1", "mtm2", "omtm2", "cp4"],
+  "settings": [
+    { "key": "strength", "label": "Extra power", "type": "number", "min": 10, "max": 200, "step": 10, "default": 60, "suffix": "%" },
+    { "key": "seconds", "label": "A full tank lasts", "type": "number", "min": 1, "max": 20, "default": 5, "suffix": "seconds" },
+    { "key": "gauge", "label": "Show the tank", "type": "boolean", "default": true }
+  ]
+}

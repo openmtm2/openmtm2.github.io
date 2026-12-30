@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "api": 1,
+  "id": "simulation-drivetrain",
+  "name": "Simulation Drivetrain",
+  "version": "1.0.0",
+  "author": "Dmitri (och-dx)",
+  "description": "A real truck's engine, torque converter, gearbox, differentials and brakes: a monster truck of 12,000 lb, or your 4x4 Evolution truck with its own engine and gears. For your own truck.",
+  "kind": "mutator",
+  "affects": "player",
+  "physics": ["mtm1", "mtm2", "omtm2", "cp4", "evo1", "evo2"],
+  "conflicts": ["mtm-drivetrain"],
+  "sounds": { "diesel-low": "DIESELLO.WAV", "diesel-mid": "DIESELMI.WAV", "diesel-high": "DIESELHI.WAV", "blower": "BLOWER.WAV", "nitrous": "NITROUS.WAV" },
+  "settings": [
+    { "key": "frontDiff", "perTruck": true, "label": "Front differential", "type": "select", "default": "limited", "options": [
+      { "value": "open", "label": "Open" }, { "value": "limited", "label": "Limited slip" }, { "value": "locked", "label": "Locked" } ] },
+    { "key": "centerDiff", "perTruck": true, "label": "Center differential", "type": "select", "default": "locked", "options": [
+      { "value": "open", "label": "Open" }, { "value": "limited", "label": "Limited slip" }, { "value": "locked", "label": "Locked" } ] },
+    { "key": "rearDiff", "perTruck": true, "label": "Rear differential", "type": "select", "default": "limited", "options": [
+      { "value": "open", "label": "Open" }, { "value": "limited", "label": "Limited slip" }, { "value": "locked", "label": "Locked" } ] },
+    { "key": "frontPreload", "perTruck": true, "label": "Front preload", "type": "number", "min": 50, "max": 3500, "step": 50, "default": 750, "suffix": "lb-ft" },
+    { "key": "centerPreload", "perTruck": true, "label": "Center preload", "type": "number", "min": 50, "max": 3500, "step": 50, "default": 1000, "suffix": "lb-ft" },
+    { "key": "rearPreload", "perTruck": true, "label": "Rear preload", "type": "number", "min": 50, "max": 3500, "step": 50, "default": 1250, "suffix": "lb-ft" },
+    { "key": "frontShare", "perTruck": true, "label": "Torque to the front, center not locked", "type": "number", "min": 20, "max": 80, "step": 1, "default": 50, "suffix": "%" },
+    { "key": "power", "perTruck": true, "label": "Engine power", "type": "number", "min": 1100, "max": 1600, "step": 10, "default": 1580, "suffix": "hp" },
+    { "key": "stall", "perTruck": true, "label": "Converter stall speed", "type": "number", "min": 2800, "max": 4200, "step": 50, "default": 3500, "suffix": "rpm" },
+    { "key": "finalRatio", "perTruck": true, "label": "Final drive ratio", "type": "number", "min": 20, "max": 32, "step": 0.5, "default": 25 },
+    { "key": "brakeBias", "perTruck": true, "label": "Brakes to the front", "type": "number", "min": 45, "max": 70, "step": 1, "default": 56, "suffix": "%" },
+    { "key": "damping", "perTruck": true, "label": "Shock damping", "type": "number", "min": 0.8, "max": 1.2, "step": 0.05, "default": 1 },
+    { "key": "powerShare", "perTruck": true, "label": "Cheat: engine power", "type": "number", "min": 50, "max": 150, "step": 5, "default": 100, "suffix": "%" },
+    { "key": "diesel", "perTruck": true, "label": "Cheat: diesel engine", "type": "boolean", "default": false },
+    { "key": "fiveSpeed", "perTruck": true, "label": "Cheat: five-speed gearbox", "type": "boolean", "default": false },
+    { "key": "supercharger", "perTruck": true, "label": "Cheat: supercharger", "type": "boolean", "default": false },
+    { "key": "nitrous", "perTruck": true, "label": "Cheat: nitrous, on the Extension Action key", "type": "boolean", "default": false },
+    { "key": "flames", "perTruck": true, "label": "Exhaust flames", "type": "boolean", "default": false },
+    { "key": "smoke", "perTruck": true, "label": "Exhaust smoke", "type": "boolean", "default": false },
+    { "key": "rearDrive", "perTruck": true, "label": "Lexus RX300 2WD and Toyota RAV4 2WD: rear drive, as in their files", "type": "boolean", "default": false },
+    { "key": "readout", "label": "Wheel torque readout", "type": "boolean", "default": true },
+    { "key": "crashes", "label": "Crashes by the trucks' weights", "type": "boolean", "default": true }
+  ]
+}

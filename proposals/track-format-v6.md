@@ -366,7 +366,7 @@ A track can say what its sky, haze and light look like. MTM2 takes them from the
 | `skyTopColor` | `r,g,b`, 0 to 255 | The sky straight up. |
 | `skyBottomColor` | `r,g,b` | The sky at the horizon. |
 | `skyHorizon` | 0.01 to 1 (default 0.25) | Where between the horizon (0) and the zenith (1) the gradient reaches the top colour. |
-| `skyImage` | an entry, `ART\<name>.PNG` | A full-colour picture round the horizon, over the gradient, its bottom row on the horizon; its alpha shows the gradient through. |
+| `skyImage` | an entry, `ART\<name>.PNG` | A full-colour picture round the horizon, over the gradient, its bottom row on the horizon; its alpha shows the gradient through. Any size. A picture at least 6 times as wide as high goes once round the horizon; any other covers a quarter turn and is repeated four times. Without the sky colours it is drawn over the level's own sky. |
 | `fogColor` | `r,g,b` | The haze's colour. |
 | `fogStartFt`, `fogEndFt` | feet | Where the haze starts and where it is complete. |
 | `lightTint` | `r,g,b` multipliers | The light's hue. A reader scales the three to a mean of 1, so the scene keeps its own level of light. |
