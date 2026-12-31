@@ -1,8 +1,8 @@
 # The side menu, on every page. A url that starts with / is a page of this site.
 - title: Play
   links:
-    - { name: OpenMTM2 Web, url: /openmtm2-web/ }
     - { name: OpenMetalCrush, url: /openmetalcrush/ }
+    - { name: OpenMTM2 Web, url: /openmtm2-web/ }
     - { name: Free pack, url: /freepack/ }
 - title: Tools
   links:

@@ -1,11 +1,11 @@
 ---
 layout: default
 title: OpenMetalCrush
-description: "The open-source Monster Truck Madness 2 as a native desktop program for Windows, Apple silicon Macs and Linux. Plays your own MTM2 folder in place, or the free pack."
-image: /img/omc-v080.jpg
+description: "The open-source Monster Truck Madness 2 as a fast desktop game for Windows, Apple silicon Macs and Linux, with hardware ray tracing. Plays your own MTM2 folder in place, or the free pack."
+image: /img/omc-rain.jpg
 ---
 <h1>OpenMetalCrush</h1>
-<p class="hero"><img src="/img/omc-v080.jpg" alt="An eight-truck race through palm trees in OpenMetalCrush 0.8.0" width="1918" height="1076"></p>
+<p class="hero"><img src="/img/omc-rain.jpg" alt="Two damaged trucks racing in the rain in OpenMetalCrush, a headlight beam cutting through the air" width="1915" height="1081"></p>
 
 <div class="play-row">
   <a class="button play" href="https://github.com/juanputrerasm/OpenMetalCrush/releases/latest">Download for Windows</a>
@@ -21,20 +21,33 @@ image: /img/omc-v080.jpg
   <b>OpenMetalCrush</b> is <a href="/openmtm2-web/">OpenMTM2 Web</a> as a native desktop program. It is written in Rust and draws
   with Direct3D 12 or Vulkan on Windows, Metal on the Mac and Vulkan on Linux. Everything OpenMTM2 Web does in the browser, it does on your
   desktop: the original tracks, trucks, rules and HUD, the enhanced graphics, the party modes, and tracks and vehicles
-  from other Terminal Reality games.
+  from other Terminal Reality games. Then it adds more, ray tracing first of all.
 </p>
 <p>
   Each release carries the version number of the OpenMTM2 Web release it matches, feature for feature. Desktop and
   browser players race together in the same online rooms.
 </p>
 
-<h2 id="why">Why a desktop version?</h2>
+<h2 id="only">Only in OpenMetalCrush</h2>
 <ul class="features">
+  <li><b>Hardware ray tracing:</b> sun shadows, reflections, ambient occlusion, bounced light (global illumination) and headlight shadows, each with its own switch.</li>
+  <li><b>Realistic skies:</b> the sky is worked out from the sun and the air, with 3D clouds that drift on the wind, and stars and a moon at night.</li>
+  <li><b>Realistic water:</b> the banks, the trees, the trucks and the clouds stand mirrored in it.</li>
+  <li><b>PBR materials:</b> paint, metal, rubber and mud each take the light in their own way. The optional <a href="/materials/">material pack</a> covers the stock trucks and tracks.</li>
+  <li><b>Temporal upscaling:</b> the game draws a smaller picture and builds a sharp one from several frames, for more frames a second.</li>
+  <li><b>Lobby downloads:</b> a track or truck you are missing comes from MTM2.com without leaving the room.</li>
+</ul>
+<p class="muted small">Ray tracing needs a graphics card that traces rays in hardware. Find it all in Options, Display; most of it is off until you turn it on.</p>
+
+<h2 id="why">Built for speed</h2>
+<ul class="features">
+  <li><b>Ray tracing at 4K:</b> on a Radeon RX 9070 XT, with every enhanced effect, four ray-traced ones and upscaling on, eight test races averaged 296 to 519 frames a second. <a href="https://github.com/juanputrerasm/OpenMetalCrush/blob/main/docs/RAY_TRACING.md#cost">See the measurements</a>.</li>
+  <li><b>Thick forests:</b> version 0.9.0 draws Terramar Speedway, with its 8,500 trees, 1.8 times as fast as before on an Apple M5.</li>
   <li><b>Made for modest PCs:</b> it targets Windows players with integrated graphics and older processors, where the big new maps and the enhanced graphics struggle in a browser.</li>
   <li><b>Physics on its own thread:</b> large city maps no longer hold up the picture.</li>
-  <li><b>Short loads:</b> shadows are drawn live, and tracks are built on several processor cores at once.</li>
+  <li><b>Short loads:</b> tracks are built on several processor cores at once, 4 to 10 times faster than OpenMTM2 Web's code in our tests, and shadows are drawn live.</li>
   <li><b>Nothing stored twice:</b> your PODs are read where they are. No copies, no track caches on disk.</li>
-  <li><b>One small download:</b> a single program with no installer and no extra runtimes to install.</li>
+  <li><b>One small download:</b> a single program under 18 MB, with no installer and no extra runtimes to install.</li>
   <li><b>Smooth frames:</b> each frame is timed to the display's refresh, without a browser in between.</li>
 </ul>
 
@@ -48,7 +61,8 @@ image: /img/omc-v080.jpg
   <li><b>Other games' content:</b> tracks and vehicles from MTM1, CART Precision Racing and 4x4 Evolution 1 and 2, and levels from Terminal Velocity, Fury3 and Hellbender, if you own them.</li>
   <li><b>Multiplayer:</b> OpenMTM2 Web's online rooms, shared with browser players, and classic DirectPlay over TCP/IP and Community Patch 3 UDP games, with no helper program.</li>
   <li><b>Menus:</b> OpenMTM2 Web's modern menus or the classic MTM2 skin, the Monster Manual, English and Spanish.</li>
-  <li><b>Controls:</b> keyboard, mouse and gamepads with rumble, every action rebindable.</li>
+  <li><b>Controls:</b> keyboard, mouse, steering wheels and gamepads with rumble, every action rebindable.</li>
+  <li><b>VR:</b> PC headsets on Windows and Linux, through OpenXR.</li>
 </ul>
 
 <h3 class="list-head">New in OpenMetalCrush: Kpodman lite</h3>
@@ -64,8 +78,23 @@ image: /img/omc-v080.jpg
 <ul class="plain">
   <li>Touch controls for phones and tablets.</li>
   <li>Copying the game into the browser's storage. OpenMetalCrush reads your MTM2 folder in place.</li>
-  <li>VR headset mode, planned later through OpenXR.</li>
 </ul>
+
+<h2 id="compare">OpenMetalCrush or OpenMTM2 Web?</h2>
+<p>Both have the same tracks, trucks, rules and party modes, and their players meet in the same online rooms.</p>
+<div class="scroll"><table>
+<thead><tr><th scope="col"></th><th scope="col">OpenMetalCrush</th><th scope="col">OpenMTM2 Web</th></tr></thead>
+<tbody>
+<tr><th scope="row">Runs on</th><td>Windows, Mac and Linux</td><td>Any modern browser, phones too</td></tr>
+<tr><th scope="row">To start</th><td>One download, no installer</td><td>Open the page</td></tr>
+<tr><th scope="row">Enhanced graphics</th><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Ray tracing</th><td><b>Yes</b></td><td>No</td></tr>
+<tr><th scope="row">Realistic skies and water</th><td><b>Yes</b></td><td>No</td></tr>
+<tr><th scope="row">PBR materials</th><td><b>Yes</b></td><td>No</td></tr>
+<tr><th scope="row">Temporal upscaling</th><td><b>Yes</b></td><td>No</td></tr>
+<tr><th scope="row">Missing tracks in a lobby</th><td><b>Downloaded for you</b></td><td>A link to MTM2.com</td></tr>
+<tr><th scope="row">VR headsets</th><td>PC headsets, through OpenXR</td><td>Headsets with a browser, through WebXR</td></tr>
+</tbody></table></div>
 
 <h2 id="start">Getting started</h2>
 <div class="scroll"><table class="specs">
@@ -94,6 +123,8 @@ image: /img/omc-v080.jpg
 <h2 id="screens">Screenshots</h2>
 <div class="gallery">
   <figure class="wide"><a href="/img/omc-liberty.jpg"><img src="/img/omc-liberty.jpg" alt="A GTA III Liberty City conversion seen from above" loading="lazy"></a><figcaption>A GTA III Liberty City conversion seen from the free camera</figcaption></figure>
+  <figure><a href="/img/omc-v080.jpg"><img src="/img/omc-v080.jpg" alt="A race through palm trees" loading="lazy"></a><figcaption>Racing through the palms</figcaption></figure>
+  <figure><a href="/img/omc-tpark.jpg"><img src="/img/omc-tpark.jpg" alt="A race with the frame rate counter at 474" loading="lazy"></a><figcaption>An eight-truck race, with the counter at 474 frames a second</figcaption></figure>
   <figure><a href="/img/omc-evo-water.jpg"><img src="/img/omc-evo-water.jpg" alt="Reflective water and forest" loading="lazy"></a><figcaption>Reflective water and dense forest</figcaption></figure>
   <figure><a href="/img/omc-deathmatch.jpg"><img src="/img/omc-deathmatch.jpg" alt="Deathmatch with damaged trucks" loading="lazy"></a><figcaption>Deathmatch: wheels torn off, trucks wrecked</figcaption></figure>
   <figure><a href="/img/omc-replay.jpg"><img src="/img/omc-replay.jpg" alt="Instant replay controls" loading="lazy"></a><figcaption>Instant replay with its controls</figcaption></figure>
@@ -111,3 +142,27 @@ image: /img/omc-v080.jpg
   <a href="https://github.com/juanputrerasm/OpenMetalCrush/issues">open an issue</a>, with your PC, the track, the
   graphics preset and what happened.
 </p>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["VideoGame", "SoftwareApplication"],
+      "name": "OpenMetalCrush",
+      "description": "A free, open-source implementation of Monster Truck Madness 2 as a native desktop game, with hardware ray tracing.",
+      "url": "https://openmtm2.github.io/openmetalcrush/",
+      "image": "https://openmtm2.github.io/img/omc-rain.jpg",
+      "downloadUrl": "https://github.com/juanputrerasm/OpenMetalCrush/releases/latest",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Windows 10, Windows 11, macOS 11, Linux",
+      "genre": "Racing",
+      "playMode": ["SinglePlayer", "MultiPlayer"],
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "codeRepository": "https://github.com/juanputrerasm/OpenMetalCrush",
+      "author": { "@type": "Person", "name": "Juan Pablo Utreras", "url": "https://github.com/juanputrerasm" },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    }
+  ]
+}
+</script>

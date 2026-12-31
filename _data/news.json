@@ -4,8 +4,8 @@
     "date": "2026-12-30",
     "title": "Version 0.9.0: extensions, drag weekends online and a new Races screen",
     "summary": "OpenMTM2 Web and OpenMetalCrush 0.9.0 are out. Add extensions from a POD, race drag weekends in online rooms, and pick the weather and the time of day apart.",
-    "text": "OpenMTM2 Web and OpenMetalCrush 0.9.0 are out. What is new in both:\n\n- **[Extensions](/extensions/):** add new ways to play from a POD, and switch each one on or off.\n- **Drag weekends in online rooms:** qualify and race for the win with other people, with computer trucks to fill the field.\n- **A new Races screen:** a tab for each game, larger track pictures and everything known about a track.\n- **Time & Weather:** choose the two apart, such as rain at night.\n- **From Community Patch 4 beta 0.56:** cars that dent where they are pressed, loops that hold a truck, snow on props, AI speed for each track and support for its new 3D cockpits.\n- **4x4 Evolution:** trucks have their own suspension, and trees are solid and lean when you push them.\n\nOpenMetalCrush also has steadier ray tracing and anti-aliasing, by Dmitri (och-dx), and its lobby can download the tracks and trucks you are missing from MTM2.com.\n\n[Play in your browser](https://juanputrerasm.github.io/OpenMTM2/) or [download OpenMetalCrush](https://github.com/juanputrerasm/OpenMetalCrush/releases/latest).",
-    "image": "/img/race.jpg"
+    "text": "OpenMTM2 Web and OpenMetalCrush 0.9.0 are out. What is new in both:\n\n- **[Extensions](/extensions/):** add new ways to play from a POD, and switch each one on or off.\n- **Drag weekends in online rooms:** qualify and race for the win with other people, with computer trucks to fill the field.\n- **A new Races screen:** a tab for each game, larger track pictures and everything known about a track.\n- **Time & Weather:** choose the two apart, such as rain at night.\n- **From Community Patch 4 beta 0.56:** cars that dent where they are pressed, loops that hold a truck, snow on props, AI speed for each track and support for its new 3D cockpits.\n- **4x4 Evolution:** trucks have their own suspension, and trees are solid and lean when you push them.\n\n[OpenMetalCrush](/openmetalcrush/) has more:\n\n- **Speed:** on Terramar Speedway, a track thick with trees and grass, it runs 1.8 times as fast as before, and almost twice as fast with ray-traced sun shadows (measured on an Apple M5).\n- **Ray tracing:** a new global illumination, and steadier shadows and anti-aliasing, by Dmitri (och-dx).\n- **Lobby downloads:** get the tracks and trucks you are missing from MTM2.com without leaving the room.\n\n[Download OpenMetalCrush](https://github.com/juanputrerasm/OpenMetalCrush/releases/latest) or [play in your browser](https://juanputrerasm.github.io/OpenMTM2/).",
+    "image": "/img/omc-v090.jpg"
   },
   {
     "id": "extensions",
@@ -13,7 +13,7 @@
     "title": "The first extensions: 32 Trucks and Simulation Drivetrain",
     "summary": "Race against up to 31 opponents, or give your truck a simulated engine, gearbox and differentials. A tutorial shows how to make your own.",
     "text": "An extension is a small POD that changes how the game plays. The same file works in OpenMTM2 Web and OpenMetalCrush, from version 0.9.0.\n\n- **[32 Trucks](/extensions/#trucks-32)** fills the grid with up to 32 trucks instead of eight.\n- **[Simulation Drivetrain](/extensions/#simulation-drivetrain)**, by Dmitri (och-dx), gives your truck the engine, gearbox, differentials and brakes of a real monster truck.\n\nWant to make one? The [tutorial](/extensions/making-extensions.html) builds a turbo boost step by step, and the [format](/proposals/extension-format) is open to any engine or tool.",
-    "image": "/img/ext-drivetrain.jpg"
+    "image": "/img/ext-32-trucks.jpg"
   },
   {
     "id": "total-destruction",

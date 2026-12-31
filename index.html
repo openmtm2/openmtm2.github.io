@@ -2,13 +2,14 @@
 layout: default
 home: true
 title: open-source Monster Truck Madness 2
-description: The home of open-source Monster Truck Madness 2. Play it in your browser or on the desktop, get the free pack, and find track, truck and POD tools, HD add-ons and open file formats.
+description: The home of open-source Monster Truck Madness 2. Play it on your desktop with ray tracing, or in your browser. Get the free pack, and find track, truck and POD tools, HD add-ons and open file formats.
+image: /img/omc-dusk.jpg
 ---
 <div class="home">
 <div>
 <div class="games">
+<section class="box"><h2>OpenMetalCrush</h2><p>The desktop game for Windows, Mac and Linux, built for speed. With ray tracing, realistic water and skies, and the same online rooms.</p><p><a href="https://github.com/juanputrerasm/OpenMetalCrush/releases/latest">Download</a> or <a href="/openmetalcrush/">read more</a></p></section>
 <section class="box"><h2>OpenMTM2 Web</h2><p>Monster Truck Madness 2 in your browser, on a computer or a phone. Nothing to install.</p><p><a href="https://juanputrerasm.github.io/OpenMTM2/">Play now</a> or <a href="/openmtm2-web/">read more</a></p></section>
-<section class="box"><h2>OpenMetalCrush</h2><p>The native desktop game for Windows, Mac and Linux. Same features, same online rooms.</p><p><a href="https://github.com/juanputrerasm/OpenMetalCrush/releases/latest">Download</a> or <a href="/openmetalcrush/">read more</a></p></section>
 </div>
 <h2>News</h2>
 {% for n in site.data.news limit: 5 %}<article class="post">
@@ -30,8 +31,8 @@ description: The home of open-source Monster Truck Madness 2. Play it in your br
 </section>
 <section class="box"><h2>More tracks and trucks</h2><p>The community's tracks and trucks live on MTM2.com, and so does its forum.</p><p><a href="https://mtm2.com/~tracks/tracks.php">Tracks</a>, <a href="https://mtm2.com/~trucks/trucks.php">trucks</a>, <a href="https://forum.mtm2.com/">forum</a></p></section>
 <section class="box"><h2>Current versions</h2><table class="versions">
-<tr><th scope="row">OpenMTM2 Web</th><td>{{ site.data.games.web }}</td></tr>
 <tr><th scope="row">OpenMetalCrush</th><td>{{ site.data.games.omc }}</td></tr>
+<tr><th scope="row">OpenMTM2 Web</th><td>{{ site.data.games.web }}</td></tr>
 {% for t in site.data.tools %}{% if t.version %}<tr><th scope="row">{{ t.name }}</th><td>{{ t.version }}</td></tr>
 {% endif %}{% endfor %}</table></section>
 </aside>
