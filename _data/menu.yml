@@ -16,7 +16,7 @@
 - title: Downloads
   links:
     - { name: All downloads, url: /downloads/ }
-    - { name: 3D cockpit, url: "/downloads/#cockpit" }
+    - { name: 3D cockpits, url: "/downloads/#cockpit" }
     - { name: Free pack HD trucks, url: "/downloads/#trucks" }
     - { name: HD backdrops, url: "/downloads/#backdrops" }
     - { name: PBR materials, url: /materials/ }
