@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "version": "79ba04b6285b",
+  "version": "99202ee2e4e2",
   "files": [
     {
       "name": "OSTARTUP.POD",
@@ -9,8 +9,8 @@
     },
     {
       "name": "OCOCKPIT.POD",
-      "size": 4637899,
-      "sha1": "386053c5febd0d589a388bee21fec2ffbe9ab354"
+      "size": 16671768,
+      "sha1": "823807963dd5fbb6b4b34f82250a55ce10a58f94"
     },
     {
       "name": "OSOUND.POD",
